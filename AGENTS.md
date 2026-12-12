@@ -43,3 +43,15 @@ System owns the meaning and records of customer-defined jobs. The README speaks 
 6. If expressly authorized, submit one bounded temporary-branch PR to protected `main`, then stop for owner review. No merge, runtime repin or Railway deployment without separate authority.
 
 **The customer's definition controls the result. A Store answer never silently redefines it.**
+
+## 4. Implementation integrity and continuity
+
+Read the [intake and project tool specification](docs/AI-ASSISTED-INTAKE.md) and the [coordinated roadmap](docs/STB-REVISED-IMPLEMENTATION-PLAN.md), especially §4 and the assigned row. Preserve Idea, Intent, Bench and Store boundaries. Require AI-assisted, manual and combined construction, an unseen supported composition through the published path, provider-disabled Bench and saved-tool replay before claiming general tool construction.
+
+These requirements supplement §§1–3. The shared rules above remain intact. The roadmap governs sequencing and verification. It cannot authorize work or override this repository's safeguards.
+
+1. Before editing, enumerate every applicable clause, observable result, affected path, test and adverse case. Preserve scope through handoff. Optimize the means only. Never shrink the objective, revise governing words to fit code or quietly choose a convenient interpretation. Record conflicts and obtain the affected decision before proceeding.
+2. Trace the real path and extend its owner. Do not substitute examples, model recalculation, static controls, mocks, preset answers, guessed prices, ephemeral storage, staff intervention or a duplicate path for required behavior. Label authorized fixtures and simulations and limit conclusions to what they exercise. A replacement requires a documented deficiency, alternatives, migration and preservation analysis and separate approval.
+3. Test the claim, including previously unseen supported inputs and actual user interaction when applicable. Preserve failures and corrective evidence. Do not suppress errors or adjust expectations, tests or gates to pass. Any justified expectation change requires separate approval, a governing change and independent adverse coverage.
+4. Keep a durable completion register in the authorized PR or existing evidence record. For each clause record requirement, implementation path and symbol, test, expected and observed behavior, evidence location, status and remaining deficiencies. Distinguish source review, static checks, unit, integration, browser, simulation and physical evidence. Never claim an unrun check passed.
+5. Before completion perform a separate clause-by-clause review for narrowed scope, hidden gaps, hard-coding, unneeded manual intervention, bypasses, duplication, unauthorized changes and unsupported claims. Correct in-scope defects. Preserve every open item, including newly found work, until verified or expressly withdrawn. Leave authority, revisions, reasons, results, remaining decisions and next step discoverable without chat history. Stop at the approved boundary.
