@@ -214,6 +214,8 @@ General and capitalized domain terms describe their stated concepts. They do not
 
 **Knob** — One setting needed to state or vary this job. Not a setting needed for the job to be accepted. Made at intent, for that job, auto or by hand, from the need. Turned on the bench. Never added there.
 
+The [project tool specification](AI-ASSISTED-INTAKE.md) A4–A6 governs future manual, assisted and combined control selection. Intent establishes structure and relationships. Bench uses the confirmed settings deterministically, including when AI is unavailable.
+
 **Configurator** — The knobs made for one job at intent. A tool, not the program. There is no universal configurator.
 
 **Shared Home** — The project library page. It shows no step buttons; the six steps appear only inside a live project.
@@ -251,6 +253,8 @@ General and capitalized domain terms describe their stated concepts. They do not
 **Stub** — The part of the Store's board left after the parts are cut. It goes back to the customer with the parts.
 
 **Review record** — `DefinitionReviewRecorded` (the person confirmed this exact definition) and `UnresolvedDefinitionAcknowledged` (the person acknowledged what is still unresolved). Neither is purchase, payment, reservation or production authority.
+
+Under [A5–A8](AI-ASSISTED-INTAKE.md), an intake candidate records proposed facts and unresolved questions. A reviewed project definition identifies the controlling requirements and permitted controls. A linked service scope records requested work and fulfillment separately. A change affecting project meaning requires a reviewed definition revision.
 
 **Completion roles** — `CUSTOMER`, `CELL_STEWARD`, `OPERATOR`. Each role may take only its listed completion actions; an operator may stop work or report a condition, not promote completion.
 

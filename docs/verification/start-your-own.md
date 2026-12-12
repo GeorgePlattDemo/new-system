@@ -1,5 +1,7 @@
 # Current five-project verification
 
+Future comparison under [the roadmap](../STB-REVISED-IMPLEMENTATION-PLAN.md) §5.3 and `GeorgePlattDemo/store-zero/docs/STORE-NODE-SPECIFICATION.md` N10 requires two synthetic participants plus unchanged pinned Zero as a separate control. Capture the actual Start Your Own demand and manifest, distinct attempts, reviewed E07 scope and publication-specific replies. Existing five-project checks alone do not prove that comparison.
+
 The current Store pin is declared jointly by `src/system/store-candidate.ts`, `public/live/stb-store-runtime.json`, CI checkout and `startup.sh`. Current tests require that exact clean Store checkout; labels alone do not establish deployed identity. The [System master](../../SYSTEM-MASTER.md#14-testing-and-verification) explains the current application and evidence boundaries.
 
 ## Current accepted manufacturing path

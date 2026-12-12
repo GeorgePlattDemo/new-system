@@ -208,6 +208,8 @@ Inactive later stages stay visible and disabled. A tile's declaration that a sta
 
 ### 2.2 Idea and source intake
 
+For future work read the [intake and project tool requirements](docs/AI-ASSISTED-INTAKE.md) A2–A10 and [implementation plan](docs/STB-REVISED-IMPLEMENTATION-PLAN.md) §§4–6. They govern tool construction, verification and reuse. The installed paths below remain the baseline.
+
 *Authority category: Current System Behavior*
 
 The supported arrival vocabulary includes a description, sketch, photo, scan, existing plan, library project and previous work. The current published demonstrations make those forms concrete through retained stories, room references, elevation drawings, selected published plans and prior project controls. Start Your Own currently provides the crossed-brace specimen, material lookup and defined tool controls. Its illustrated free-text, scan, drawing and file-intake methods remain planned; the library, Idea and Intent disclose that boundary. No arbitrary file attachment or automated scan/drawing/CAD interpreter is installed.
@@ -240,13 +242,15 @@ A consequential change invalidates use of the previous answer and closes depende
 
 ### 2.5 Additional services
 
+Distinguish the common 62 planning selections from Alcove’s ten unresolved extras, Outdoor’s three checkout blockers when pending and Window Seat’s five retained Intent requests. Preserve their individual gates. See [System A8](docs/AI-ASSISTED-INTAKE.md) and Store `GeorgePlattDemo/store-zero/docs/STORE-NODE-SPECIFICATION.md` N5–N9 for future matching, duplicate prevention and seller review.
+
 *Authority category: Current System Behavior*
 
 `public/live/stb-additional-services.js` mounts one tiny **Addl svcs ▾** button per Bench. Start Your Own places it beside the work summary; Alcove below shelf heights; Window Seat above its control column; Outdoor below its size control; Playhouse beside the sheet controls. A guarded mount prevents duplicates when wrappers redraw or move content.
 
 The popover contains **62 planning choices in nine groups**: pickup/packing/delivery; sanding/preparation; panels/sheets; holes/hardware; identification/grouping; finish/protection; inspection/quality; assembly; paperwork/closeout. The Close × control, Escape and outside pointer action close it. Its position follows the trigger and viewport; columns reduce on small screens. Closing does not erase selections.
 
-Selections are keyed by project in `sessionStorage` as `stb-addl-svcs-review-v1:<project>`. The footer states **selected · planning only**. The installed menu does not add operations to the manufacturing inquiry, change Q, issue a seller offer or persist these choices as an owner-record contract. Any future priced service requires explicit scope, source, required facts and a Store/seller response. Its present purpose is to expose contemplated service needs in a compact review surface.
+Selections are keyed by project in `sessionStorage` as `stb-addl-svcs-review-v1:<project>`. The footer states **selected · excluded from Store offer**. The installed menu does not add operations to the manufacturing inquiry, change Q, issue a seller offer or persist these choices as an owner-record contract. Any future priced service requires explicit scope, source, required facts and a Store/seller response. Its present purpose is to expose contemplated service needs in a compact review surface.
 
 ### 2.6 References and imagery
 
@@ -595,6 +599,8 @@ Derivations retain rule, formula, inputs and output. Start Your Own's selected l
 
 ### 8.2 Two active System surfaces
 
+Require evidence from the published path as well as the typed implementation. See [A4.3 and A10.1](docs/AI-ASSISTED-INTAKE.md) for the limits of current composition and the provider-disabled acceptance gate.
+
 *Authority category: Current System Behavior*
 
 The **published five-project surface** uses the HTML/JavaScript definitions, shared public admission, browser Store client and server published-wire adapter. The separate generic React UI at `/bench` and `/projects/$projectId` was retired from the active source tree. Typed recipe, definition and session modules retain their independently exercised contract/reference cases; those answers and starting geometries cannot substitute for the five published pages. Explicitly registered supported recipes also feed the public component tool through `component-tool.ts` and the existing compiler. Unregistered reference recipes are not public tool entries.
@@ -714,6 +720,8 @@ Acceptance must exercise initial and revised inputs through the actual public to
 Before adding an operation, define its measurable result and required operands in Definitions, its input representation and refusal semantics in the owning specifications, and its versioned registration and planning/lowering obligations in Store. Include affected stock/control/time/economic effects and evidence limits. Implement at the existing responsible paths and extend regression/current-proof coverage. Unsupported demand remains visible until that work is verified.
 
 ## 9. The Store communication boundary
+
+Future participant routing follows Store N6–N8 and the [implementation plan](docs/STB-REVISED-IMPLEMENTATION-PLAN.md) §5.3. Preserve the exact Zero pin and protocol. Bind each attempt to its node, definition revision, separate service scope and returned publication.
 
 *Authority category: Current System Behavior*
 
@@ -1063,6 +1071,8 @@ The current active platform is the public application, its same-origin Store API
 The application has no account interface, account-specific server functions, embedded database or migration layer. The deployed Node server supplies the public pages and same-origin Store transport. Any future account feature requires its own adopted and tested identity, isolation and record-custody boundary. Archived account code supplies no current runtime authority.
 
 ## 14. Testing and verification
+
+Apply the [implementation plan](docs/STB-REVISED-IMPLEMENTATION-PLAN.md) §4 and [verification boundaries](docs/verification/start-your-own.md). Record dependency identities separately from deployment observations. The N10 comparison is future evidence.
 
 *Authority category: Current System Behavior*
 
