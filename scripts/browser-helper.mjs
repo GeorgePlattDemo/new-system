@@ -96,5 +96,99 @@ try {
       await p.close();
     }
   }
+  await exerciseGuideProvider();
   assert.deepEqual(errors,[]);
 } finally { await browser.close(); }
+
+// Synthetic provider only. Actual frame, admission, HTTP and Store results.
+async function exerciseGuideProvider() {
+  const {createServer} = await import('node:http');
+  const {spawn} = await import('node:child_process');
+  const {once} = await import('node:events');
+  const listen = async server => {
+    server.listen(0,'127.0.0.1');
+    await once(server,'listening');
+    return server.address().port;
+  };
+  const calls = [];
+  let behavior = 'valid', release;
+  const fixture = createServer(async (req,res)=>{
+    let raw = '';
+    for await(const chunk of req) raw += chunk;
+    const payload = JSON.parse(raw);
+    calls.push({payload,auth:!!req.headers.authorization});
+    if (behavior === 'slow') await new Promise(resolve=>{ release = resolve; });
+    const text = JSON.stringify({evidence:behavior==='invalid'?['inventedPrice']:['store','comparison','limits'],clarify:'none'});
+    res.setHeader('content-type','application/json');
+    res.end(JSON.stringify({status:'completed',output:[{type:'message',role:'assistant',content:[{type:'output_text',text}]}]}));
+  });
+  const port = await listen(fixture);
+  const socket = createServer(), appPort = await listen(socket);
+  await new Promise(resolve=>socket.close(resolve));
+  const url = 'http://127.0.0.1:'+appPort;
+  const app = spawn(process.execPath,['.output/server/index.mjs'],{env:{
+    PATH:process.env.PATH,HOST:'127.0.0.1',PORT:String(appPort),NODE_ENV:'production',
+    STORE_ZERO_ORIGIN:process.env.STORE_ZERO_ORIGIN || 'http://127.0.0.1:8091',
+    STB_INTAKE_FIXTURE_PORT:String(port)
+  }});
+  try {
+    for(let i=0;i<80;i++){
+      if(await fetch(url+'/healthz').then(r=>r.ok).catch(()=>false)) break;
+      await new Promise(resolve=>setTimeout(resolve,100));
+    }
+    const {p,f}=await open(390,url);
+    const receipts=[];
+    p.on('response',r=>{ if(r.url().endsWith('/api/store-zero/job')) receipts.push(r.json()); });
+    await enter(f,'professional',true);
+    await f.locator('#projects [data-start-own-artifact]').click();
+    const board=f.frameLocator('#start-own-proof-frame');
+    await board.locator('#stb-intent-next').click();
+    await board.locator('#stb-price-total').filter({hasText:'$8.62'}).waitFor();
+    await board.locator('[data-length="18"]').click();
+    await board.locator('#stb-price-total').filter({hasText:'$9.13'}).waitFor();
+    const [a,b]=(await Promise.all(receipts)).filter(x=>x.projectId==='start-own').slice(-2);
+    assert.notEqual(a.requestId,b.requestId);
+    assert.notEqual(a.evaluationReceipt.receiptHash,b.evaluationReceipt.receiptHash);
+    assert.notEqual(a.evaluationReceipt.demandHash,b.evaluationReceipt.demandHash);
+    const panel=f.locator(guide), output=panel.getByRole('status');
+    await panel.locator('summary').click();
+    await panel.locator('input').fill('Why did the price change? Can the spots be counterbores?');
+    const ask=async()=>{
+      await panel.locator('[data-check]').click();
+      await panel.locator('[data-send]').waitFor();
+      assert.match(await panel.locator('[data-preview]').innerText(),/Previous 16 in.*8\.62.*18 in.*9\.13/);
+      await panel.locator('[data-send]').click();
+    };
+    assert.equal(calls.length,0);
+    await ask();
+    await output.filter({hasText:/Simulation.*8\.62.*9\.13.*counterbore/}).waitFor();
+    const {payload,auth}=calls[0];
+    assert.equal(auth,false);
+    assert.equal(payload.store,false);
+    assert.equal(payload.text.format.strict,true);
+    assert.deepEqual(payload.tools,[]);
+    const sent=JSON.parse(payload.input);
+    assert.equal(sent.door,'professional');
+    assert.equal(sent.registration.physicalAuthority,false);
+    assert.ok(!payload.input.includes(a.evaluationReceipt.receiptHash));
+    behavior='invalid';
+    await ask();
+    await output.filter({hasText:'No verified AI response'}).waitFor();
+    behavior='slow';
+    await ask();
+    for(let i=0;!release && i<50;i++) await p.waitForTimeout(50);
+    assert.ok(release);
+    await board.locator('[data-length="16"]').click();
+    await output.filter({hasText:'changed'}).waitFor();
+    release();
+    await board.locator('#stb-price-total').filter({hasText:'$8.62'}).waitFor();
+    assert.ok(!(await output.innerText()).includes('$9.13'));
+    await panel.getByText('Store answer',{exact:true}).click();
+    await output.filter({hasText:'$8.62'}).waitFor();
+    assert.equal(calls.length,3);
+    await p.close();
+    console.log('PASS synthetic guide, distinct real receipts, comparison, malformed selection, late answer, local recovery');
+  } finally {
+    release?.(); app.kill(); fixture.closeAllConnections(); fixture.close();
+  }
+}
