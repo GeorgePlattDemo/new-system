@@ -485,6 +485,17 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#faf9f7}
 
     // Front-door buttons are owned by the base door pages. This layer routes; it never removes or injects door buttons.
 
+    // Keep the preference outside project snapshots. Only the component route needs a manual-mode flag.
+    let guideDoor = null, enabled = false, used = false;
+    function setEnabled(value) {
+      enabled = value;
+      used ||= value;
+      try { win.sessionStorage.setItem('stb-manual', value ? 'no' : 'yes'); } catch {}
+    }
+    win.STBGuideScope = () => ({
+      door:guideDoor, enabled, used, setEnabled, account:activeUser, saved:!!ownedOpen,
+      key:ownedOpen?.key || preview?.project.key || null
+    });
     const entryPages = ['landing','new-user','returning','professional'];
     let currentId = doc.querySelector('.page.on')?.id || 'landing';
     let requestedView = currentId;
@@ -592,12 +603,20 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#faf9f7}
         return;
       }
 
-      const target = event.target.closest('[data-canonical-go]');
+      const forward = event.target.closest('[data-door-forward]');
+      if (forward && entryPages.slice(1).includes(currentId) && forward.closest('.page.on')?.id === currentId) {
+        const assisted = forward.hasAttribute('data-helper-go');
+        guideDoor = currentId;
+        used = false;
+        setEnabled(assisted);
+        doc.dispatchEvent(new win.Event('stb-guide-choice'));
+      }
+      const target = event.target.closest('[data-canonical-go],[data-helper-go]');
       if (!target) return;
       event.preventDefault();
       event.stopImmediatePropagation();
       if (target.closest('#playhouse-review') && target.hasAttribute('data-s001-needs-supportable')) recordS001Confirm();
-      canonicalShow(target.getAttribute('data-canonical-go'));
+      canonicalShow(target.dataset.canonicalGo || target.dataset.helperGo);
     }, true);
 
     keepHomeShared();

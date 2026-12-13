@@ -74,6 +74,10 @@ jobs:
           exit 1
       - name: Exercise five published projects in Chromium
         run: node scripts/browser-five-jobs.mjs
+      - name: Verify optional Helper across all three doors
+        run: node scripts/browser-helper.mjs
+        env:
+          STB_BROWSER_BASE: http://127.0.0.1:8080
       - name: Publish current Project 1 end-to-end proof
         if: always()
         uses: actions/upload-artifact@v4

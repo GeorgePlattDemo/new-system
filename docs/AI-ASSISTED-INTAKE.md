@@ -33,6 +33,12 @@ The application must work when assistance is declined, unavailable or withdrawn.
 
 At Intent offer “Suggest controls”, “Choose controls” and “Edit suggestion”. The first uses the stated outcome and sources to propose a tool. The second lets the customer select targets and relationships without AI. The third opens the same editable proposal with reasons and unresolved facts visible. Permit switching methods without losing edits or changing the downstream contract. Guide inexperienced users by result and offer a detailed component view to professionals. Both views expose the same constraints, effects and open issues. No proficiency setting grants authority.
 
+### Published guide and intake boundary
+
+Each entry screen offers independent or assisted navigation to the same Home. Entry controls the tone of guidance only. The demonstration account remains User 1. Independent entry can enable help in a project guide. Collapsing or disabling guidance leaves the project and any Store inquiry intact. The preference lasts through in-app navigation. The component tool respects the manual preference and keeps its separate, explicitly discardable draft.
+
+The shared Build Guide reads current project views. Local topic guidance is deterministic. A separate component description uses the A-II adapter, the registered component tool and A-I evidence validation. Neither a guide question nor a suggestion authorizes a revision or order. Provider use is off by default. Synthetic tests qualify only the integration. See scripts/browser-helper.mjs for entry and isolation checks and scripts/browser-component-tool.mjs for manual recovery, simulated proposals and fresh Store comparisons. A3 through A10 and the independent project construction gates remain required.
+
 ## A3. Information collection and decision rights
 
 Ask in familiar terms first. “Is 36 inches the clear opening or the length you want each shelf cut?” is preferable to demanding an unexplained datum. Explain nominal versus actual sizes, finished versus opening measurements and which face or end is being measured. Show why a question matters. Group related gaps and never repeatedly ask for confirmed information unless a dependency changed.

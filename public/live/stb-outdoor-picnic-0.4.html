@@ -1642,6 +1642,12 @@ window.STBOutdoorPicnic=Object.freeze({version:'0.4',rule:RULE,plans:Object.keys
   /* Asks about a revision through the same admission as the page; a blocked one never reaches the Store. */
   inquire:rv=>askExact(rv).then(a=>clone(a)),
   hostMessage:()=>C?hostMessage():null,
+  guideResult:()=>{
+    if(S.asking || S.error || !answerCurrent()) return null;
+    const v = view();
+    return v && {status:v.ev.status, q:v.estimate, pin:S.answer.storePin,
+      reasons:v.reasons.map(r=>r.text), spots:v.spots};
+  },
   optionsRequest:()=>S.cfg?optionsRequest(S.cfg):null,
   record:()=>{const r=buildRequest();return r&&r.record},
   conditions,work:()=>S.cfg?work(S.cfg):[],knobs:()=>manifest(S.cfg),
