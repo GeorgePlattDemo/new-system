@@ -257,6 +257,8 @@ Report every outstanding requirement, including those discovered during implemen
 
 #### 4.2.11. Preserve work across development sessions
 
+Application functionality, governing documentation and verification evidence shall be maintained in lockstep. No development increment is complete until its implemented behavior, governing boundaries, reproducibility requirements and remaining limitations are accurately represented in the authoritative repository.
+
 Each implementation increment must leave sufficient durable documentation and evidence for another development session or another qualified reviewer to understand:
 
 - What was authorized.

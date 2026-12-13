@@ -23,6 +23,7 @@ window.STBStartOwnAnswer = startOwnAnswer;
 <script src="stb-demo-commerce.js?v=demo-checkout-20261011"></script>
 <script src="stb-terms-flow.js?v=current-proof-1"></script>
 <script src="store-zero-canonical-doctrine.js?v=demo-checkout-20261011"></script>
+<script src="stb-helper.js"></script>
 <script src="stb-build-guide-spec.js?v=public-conformance-20261017"></script>
 <script src="stb-trail-contract.js?v=demo-checkout-20261011"></script>
 <script src="stb-additional-services.js?v=20261011"></script>
@@ -223,6 +224,20 @@ import('./shared/tile-host-admission-contract.mjs?v=demo-checkout-20261011').the
     // while asking), the answer inquire() returned, and the failure if the ask did not come back. The bench reads it
     // only through STBStartOwnAnswer.benchAnswer(); renderStartOwnBench redraws the bench whenever it changes.
     const startOwnLive = { token:0, revision:null, admission:null, asking:false, askedRevisionId:null, answer:null, failure:null, blocking:[] };
+    let readBoardView = () => null, readBoardRevision = () => null;
+    // Two receipt summaries for explanation only. Never reused for admission or price.
+    let latestBoard = null, priorBoard = null;
+    function keepBoardComparison(view, demand) {
+      if (!tileHostActive(START_OWN_PROJECT_ID) || !view?.quote || !view.identity?.receiptHash ||
+          win.STBGuideScope()?.account !== 'User 1') return;
+      const {definitionRevisionId,receiptHash,storePin,requestId} = view.identity;
+      if (latestBoard?.receiptHash === receiptHash) return;
+      if (latestBoard && latestBoard.definitionRevisionId !== definitionRevisionId) {
+        priorBoard = latestBoard.storePin === storePin && latestBoard.requestId !== requestId ? latestBoard : null;
+      }
+      latestBoard = {definitionRevisionId,receiptHash,storePin,requestId,length:demand.finishedLength,
+        material:view.economics.material, machine:view.economics.machineService, q:view.economics.q};
+    }
     let renderStartOwnBench = () => {};
 
     const home = doc.getElementById('projects');
@@ -779,6 +794,7 @@ import('./shared/tile-host-admission-contract.mjs?v=demo-checkout-20261011').the
                 if (!definition) return;
                 const demand = definition.physicalDemand;
                 const view = benchViewOf(definition);
+                keepBoardComparison(view, demand);
                 const status = view ? view.status : 'VIEW_UNAVAILABLE';
                 const quote = view?.quote === true;
                 const selection = quote ? view.selection : null;
@@ -1018,6 +1034,8 @@ import('./shared/tile-host-admission-contract.mjs?v=demo-checkout-20261011').the
                 askBench();
                 return definition;
               };
+              readBoardRevision = () => startOwnRevision(currentUser1Definition);
+              readBoardView = () => benchViewOf(currentUser1Definition);
               renderStartOwnBench = () => renderBench(currentUser1Definition);
 
               syncStoreGlossary();
@@ -4400,7 +4418,7 @@ import('./shared/tile-host-admission-contract.mjs?v=demo-checkout-20261011').the
 
     function selectJourneyProject(projectId) {
       const nextJourneyProject = projectId || null;
-      if (activeJourneyProject !== nextJourneyProject) { proofHandoff = null; startOwnTerms?.invalidate(); }
+      if (activeJourneyProject !== nextJourneyProject) { latestBoard = priorBoard = null; proofHandoff = null; startOwnTerms?.invalidate(); }
       activeJourneyProject = nextJourneyProject;
       if (activeJourneyProject) doc.documentElement.dataset.activeJourneyProject = activeJourneyProject;
       else delete doc.documentElement.dataset.activeJourneyProject;
@@ -4538,6 +4556,90 @@ import('./shared/tile-host-admission-contract.mjs?v=demo-checkout-20261011').the
     }
 
     installDeveloperBuildGuides();
+    // Only the owning project may supply a current answer. The navigation line supplies no facts.
+    window.installSTBHelper?.(doc, (page, rail) => {
+      const scope = win.STBGuideScope();
+      if (!scope.enabled || scope.account !== 'User 1' || page.id !== tileHostShownPage() ||
+          !rail.isConnected || rail.ownerDocument.location.origin !== win.location.origin) return null;
+      const tile = activeJourneyProject;
+      const message = tileHostMessages.get(tile);
+      const context = {door:scope.door, saved:scope.saved, controls:[]};
+      if (!tile || !message || message.tileId !== tile ||
+          !trailContract.tiles.find(item => item.id === tile)?.pages.includes(page.id)) return context;
+      const owner = SAVED_PROJECT_TO_JOURNEY[scope.key];
+      if (scope.key && owner !== tile) return null;
+      context.project = trailContract.tiles.find(item => item.id === tile)?.tileLabel;
+      context.stage = message.stage;
+      const frame = tileHosts.get(tile)?.frame?.();
+      let surface = page, revision;
+      const services = window.STBAdditionalServices;
+      if (services) {
+        const selected = services.selection(tile);
+        context.services = services.list().flatMap(group => group.services)
+          .filter(item => selected.includes(item.id)).map(item => item.label);
+      }
+      if (frame) {
+        const child = frame.contentWindow;
+        if (!page.contains(frame) || frame.contentDocument !== rail.ownerDocument) return null;
+        const api = tile === 'outdoor' ? child.STBOutdoorPicnic : child.STBWindowSeat;
+        const live = api?.hostMessage();
+        surface = rail.closest('section[data-section]');
+        if (!surface || live?.tileId !== tile || live.stage !== message.stage ||
+            surface.dataset.section !== api.state().section) return null;
+        revision = api.revision();
+        context.result = api.guideResult();
+        if (context.result && api.state().answer?.definitionRevisionId !== revision?.definitionRevisionId) return null;
+      } else if (tile === START_OWN_PROJECT_ID) {
+        if (page.id === 'start-own-live') surface = page.querySelector('iframe')?.contentDocument;
+        revision = readBoardRevision();
+        const v = readBoardView();
+        if (v?.current && v.identity?.definitionRevisionId !== revision?.definitionRevisionId) return null;
+        if (v?.quote && latestBoard?.receiptHash === v.identity.receiptHash) {
+          context.previous = priorBoard;
+          context.board = latestBoard;
+          context.sku = v.selection?.sku;
+          context.offered = v.capability?.supportedOps;
+        }
+        context.generation = startOwnLive.token;
+        if (v?.current) context.result = {status:v.status, q:v.economics?.q,
+          material:v.economics?.material, machine:v.economics?.machineService,
+          reasons:v.reasons, pin:v.identity?.storePin, spots:v.work?.derivedSpotCount};
+      } else {
+        revision = tile === ALCOVE_PROJECT_ID ? win.STBAlcoveLive?.revision() : s001Revision(read());
+        const a = tile === ALCOVE_PROJECT_ID ? alcoveCurrentAnswer() : tile === S001_PROJECT_ID ? s001CurrentAnswer() : null;
+        if (a) {
+          if (a.definitionRevisionId !== revision?.definitionRevisionId) return null;
+          const ev = a.rawEvaluation || a.evaluation;
+          context.generation = a.requestId;
+          const complete = tile === ALCOVE_PROJECT_ID ? alcoveSupportable(a) : s001Supportable();
+          const totals = a.rawEstimate?.totals || ev?.estimate?.totals || ev?.totals;
+          context.result = {status:ev?.status || 'UNRESOLVED', q:complete ? totals?.Q : null,
+            reasons:ev?.reasonCodes || ev?.reasonRecords?.map(r => r.code), pin:a.storePin};
+        }
+      }
+      if (revision && revision.tileId !== tile) return null;
+      context.revision = revision?.definitionRevisionId;
+      const facts = revision?.facts || {};
+      context.unresolved = Object.keys(facts).filter(k => facts[k].status === 'UNRESOLVED');
+      // Only these project-owned facts are candidates for an explicit preview.
+      const dimensions = ['alcove.opening','alcove.material','playhouse.opening','playhouse.sheet',
+        'window-seat.width','window-seat.height','window-seat.depth','outdoor.plan',
+        'start-own.workpiece-length','start-own.datum','start-own.operations'];
+      context.dimensions = Object.fromEntries(dimensions.filter(k => facts[k]).map(k => [k,facts[k].value]));
+      context.parts = facts['start-own.parts']?.value?.map(p => p.lengthIn);
+      context.spotDemand = facts['alcove.spot-demand']?.value?.enabled;
+      const fields = surface?.querySelectorAll('input[type=number],select,[data-knob],button.on[data-length]') || [];
+      for (const el of fields) {
+        if (!el.getClientRects().length || el.closest('aside,[hidden]')) continue;
+        const name = el.getAttribute('aria-label') || el.dataset.knob || el.labels?.[0]?.firstChild?.textContent?.trim() ||
+          (el.dataset.length ? 'Length (in)' : '');
+        if (!name || name.length > 55) continue;
+        const value = el.selectedOptions?.[0]?.textContent || el.dataset.length || el.value;
+        context.controls.push(name + (value ? ' · ' + value : ''));
+      }
+      context.controls = [...new Set(context.controls)].slice(0,8);
+      return context;
+    });
     annotateJourneyNav();
     if (!canonicalJourneyReady()) return false;
     doc.documentElement.dataset.canonicalJourneyVersion = canonicalJourney.version;

@@ -70,6 +70,28 @@
       small {
         display: block;
       }
+      #assist-panel { margin: 1.2rem 0; padding: clamp(14px,3vw,24px); border:1px solid #bfcfc6; background:#f2f7f3; border-radius:12px; }
+      #assist-panel h2 { margin:0; font-size:1.22rem; }
+      #assist-panel p { margin:.65em 0; }
+      #assist-panel label:not(.tick) {display:block; margin-right:0}
+      .tick {display:flex; align-items:flex-start; gap:10px}
+      .tick input {margin-top:5px;flex-shrink:0;width:18px;height:18px}
+      textarea {display:block;box-sizing:border-box;width:100%;padding:12px;resize:vertical;font:inherit;border:1px solid #98ad9f;border-radius:6px}
+      #inputs {display:flex;flex-wrap:wrap;gap:12px;margin:1em 0}
+      #inputs label {min-width:0;flex:1 1 155px;margin:0}
+      #inputs input,#inputs select {min-width:0;width:100%;box-sizing:border-box}
+      button {border:1px solid #abaaa4;border-radius:6px;background:white;color:inherit;margin:.25rem .25rem .25rem 0}
+      #propose:not(:disabled),#prepare:not(:disabled),#ask:not(:disabled) {background:#1e5948;color:#fff;border-color:#1e5948}
+      #assist-panel [role=status], #provider {font-weight:600;color:#214a40}
+      #assist-panel,#review-panel,summary {overflow-wrap:anywhere}
+      details {margin-top:1rem}
+      summary {cursor:pointer}
+      #review-panel {background:#fff4d8;border-radius:6px;padding:10px;margin:12px 0}
+      #evidence {padding-left:1.35em}
+      #original {white-space:pre-wrap}
+      #remaining label {display:grid;margin:12px 0}
+      #remaining select {width:100%;min-width:0;box-sizing:border-box}
+      [hidden] {display:none!important}
     </style>
   </head>
   <body>
@@ -81,6 +103,37 @@
     </p>
     <label>Defined job<select id="recipe"></select></label>
     <p id="scope"></p>
+    <button id="assist" type="button" aria-expanded="false" aria-controls="assist-panel">Describe your project</button>
+    <section id="assist-panel" hidden aria-labelledby="assist-title">
+      <h2 id="assist-title">Start with your description</h2>
+      <p id="provider"></p>
+      <p>Tell us the wood, grade, shelf and rail length, side length and any other work you need. Include units. Leave out names, addresses and private details.</p>
+      <label for="description">What would you like to build?</label>
+      <textarea id="description" rows="4" autocomplete="off" spellcheck="false" placeholder="Describe the finished project and its requirements."></textarea>
+      <small id="budget">350 UTF-8 bytes maximum. Two attempts per draft. Cancel or leave idle for 30 minutes to discard.</small>
+      <label class="tick" id="consent-row"><input type="checkbox" id="consent"><span id="recipient"></span></label>
+      <button type="button" id="propose" disabled>Suggest values</button>
+      <button type="button" id="stop" hidden>Stop suggestions</button>
+      <button type="button" id="cancel">Discard draft and return to manual</button>
+      <p role="status" id="intake-status"></p>
+      <div id="findings" hidden>
+        <details open><summary>Original description and proposed facts</summary>
+          <p id="original"></p><ul id="evidence"></ul>
+        </details>
+        <p id="issues"></p>
+        <p id="corrections"></p>
+        <section id="prior" hidden>
+          <h3>Work outside this cutting request</h3>
+          <p>Review each earlier requirement. This tool can only evaluate the revised square blanks. A change to the blanks, fit or safety requirements needs a new definition. No other work is included or priced.</p>
+          <div id="remaining"></div>
+        </section>
+      </div>
+      <details id="limits"><summary>What can this tool request?</summary>
+        <p id="registration"></p>
+        <p>Here you can request square-ended blanks only. A pointed spot is a shallow point, a finished hole needs its specified bore, a countersink has a tapered seat and a counterbore has a cylindrical recess. None is interchangeable. This tool cannot add those features.</p>
+        <p>D-001 evaluates registered board work subject to stock, cutting limits and retained roller control. S-001 evaluates registered sheet work subject to the work field and tab retention. This board request cannot add sheet work. Neither registration grants general CNC capability. Only the Store can decide this job. Hardware, extra services, installation and assembly are separate. No work is assigned to you automatically.</p>
+      </details>
+    </section>
     <form id="definition">
       <div id="inputs"></div>
       <button id="prepare" type="submit">Prepare component definition</button>
@@ -97,7 +150,11 @@
       </thead>
       <tbody id="parts"></tbody>
     </table>
-    <p id="result" role="status">Review the defined component work before inquiry.</p>
+    <section id="review-panel" hidden>
+      <p id="review-summary"></p>
+      <label class="tick"><input type="checkbox" id="confirmed">I reviewed the description, corrections, remaining responsibilities, materials and every listed blank. Keep the reviewed values and scope decisions in my owner record without my original text. This is the exact work I want evaluated.</label>
+    </section>
+    <p id="result"  role="status">Review the defined component work before inquiry.</p>
     <button id="ask" type="button" disabled>Confirm this definition and ask the Store</button>
     <section id="terms"></section>
     <div class="controls">

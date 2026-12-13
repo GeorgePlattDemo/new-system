@@ -1779,6 +1779,12 @@ window.STBWindowSeat=Object.freeze({version:'0.9',
   /* Asks about a revision through the same admission as the page; a blocked one never reaches the Store. */
   inquire:rv=>askStore(rv).then(a=>clone(a)),
   hostMessage:()=>C?hostMessage():null,
+  guideResult:()=>{
+    if(S.asking || S.error || !answerCurrent()) return null;
+    const v = storeView();
+    return v && {status:v.ev.status, q:v.estimate, pin:S.answer.storePin,
+      reasons:v.reasons.map(r=>r.text), spots:v.spots};
+  },
   state:()=>({view:S.view,section:S.section,rev:rev.n,asking:S.asking,error:S.error,answered:!!S.answer,current:answerCurrent(),terms:TERMS.state(),
     answer:S.answer&&{authority:S.answer.authority,definitionRevisionId:S.answer.definitionRevisionId,inquiryScope:S.answer.inquiryScope,stale:!!S.answer.stale},
     admission:clone(S.blocked?.admission??currentAdmission()?.admission??null)})});

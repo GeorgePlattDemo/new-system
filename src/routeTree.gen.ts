@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as HealthzRouteImport } from './routes/healthz'
 import { Route as ApiComponentDefinitionRouteImport } from './routes/api/component-definition'
+import { Route as ApiIntakeRouteImport } from './routes/api/intake'
 import { Route as ApiStoreZeroJobRouteImport } from './routes/api/store-zero/job'
 import { Route as ApiStoreZeroOfferingRouteImport } from './routes/api/store-zero/offering'
 
@@ -30,6 +31,11 @@ const ApiComponentDefinitionRoute = ApiComponentDefinitionRouteImport.update({
   path: '/api/component-definition',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiIntakeRoute = ApiIntakeRouteImport.update({
+  id: '/api/intake',
+  path: '/api/intake',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiStoreZeroJobRoute = ApiStoreZeroJobRouteImport.update({
   id: '/api/store-zero/job',
   path: '/api/store-zero/job',
@@ -45,6 +51,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/healthz': typeof HealthzRoute
   '/api/component-definition': typeof ApiComponentDefinitionRoute
+  '/api/intake': typeof ApiIntakeRoute
   '/api/store-zero/job': typeof ApiStoreZeroJobRoute
   '/api/store-zero/offering': typeof ApiStoreZeroOfferingRoute
 }
@@ -52,6 +59,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/healthz': typeof HealthzRoute
   '/api/component-definition': typeof ApiComponentDefinitionRoute
+  '/api/intake': typeof ApiIntakeRoute
   '/api/store-zero/job': typeof ApiStoreZeroJobRoute
   '/api/store-zero/offering': typeof ApiStoreZeroOfferingRoute
 }
@@ -60,6 +68,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/healthz': typeof HealthzRoute
   '/api/component-definition': typeof ApiComponentDefinitionRoute
+  '/api/intake': typeof ApiIntakeRoute
   '/api/store-zero/job': typeof ApiStoreZeroJobRoute
   '/api/store-zero/offering': typeof ApiStoreZeroOfferingRoute
 }
@@ -69,6 +78,7 @@ export interface FileRouteTypes {
     | '/'
     | '/healthz'
     | '/api/component-definition'
+    | '/api/intake'
     | '/api/store-zero/job'
     | '/api/store-zero/offering'
   fileRoutesByTo: FileRoutesByTo
@@ -76,6 +86,7 @@ export interface FileRouteTypes {
     | '/'
     | '/healthz'
     | '/api/component-definition'
+    | '/api/intake'
     | '/api/store-zero/job'
     | '/api/store-zero/offering'
   id:
@@ -83,6 +94,7 @@ export interface FileRouteTypes {
     | '/'
     | '/healthz'
     | '/api/component-definition'
+    | '/api/intake'
     | '/api/store-zero/job'
     | '/api/store-zero/offering'
   fileRoutesById: FileRoutesById
@@ -91,6 +103,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   HealthzRoute: typeof HealthzRoute
   ApiComponentDefinitionRoute: typeof ApiComponentDefinitionRoute
+  ApiIntakeRoute: typeof ApiIntakeRoute
   ApiStoreZeroJobRoute: typeof ApiStoreZeroJobRoute
   ApiStoreZeroOfferingRoute: typeof ApiStoreZeroOfferingRoute
 }
@@ -118,6 +131,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiComponentDefinitionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/intake': {
+      id: '/api/intake'
+      path: '/api/intake'
+      fullPath: '/api/intake'
+      preLoaderRoute: typeof ApiIntakeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/store-zero/job': {
       id: '/api/store-zero/job'
       path: '/api/store-zero/job'
@@ -139,6 +159,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   HealthzRoute: HealthzRoute,
   ApiComponentDefinitionRoute: ApiComponentDefinitionRoute,
+  ApiIntakeRoute: ApiIntakeRoute,
   ApiStoreZeroJobRoute: ApiStoreZeroJobRoute,
   ApiStoreZeroOfferingRoute: ApiStoreZeroOfferingRoute,
 }
