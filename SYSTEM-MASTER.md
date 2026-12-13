@@ -202,7 +202,9 @@ Idea is unnumbered intake. The six numbered trail stages begin at Intent. `publi
 
 Start Your Own opens on Intent by the trail's declared owner exception; Idea remains accessible through its back control. The other tiles open on their Idea reference. A bounded source already supplies many Intent facts, so proceeding does not require typing them again. Window Seat's Idea line offers Intent or One full scroll. Both presentations use the same job state, inquiries and answer.
 
-The landing page provides New User, Returning User and Professional doors. The New User path includes a Later option for using the demonstration without establishing an account. User 1 is the demonstration identity. These openings lead to the same library and governance; they do not create alternate definition or Store authorities.
+New User, Returning User and Professional each offer “Continue on my own” and “Use STB Helper” on the introductory screen. The door supplies the starting context. Both choices open the same Home as demonstration User 1 so that assistance cannot change the project, controls, Store evaluation or decision rights. Independent operation requires no model. Optional guidance appears in the existing Build Guide.
+
+STB Helper assists. The customer defines. System governs. Store answers. The [implemented advisory interface](docs/AI-ASSISTED-INTAKE.md#published-guide-and-intake-boundary) separates local explanations, optional provider selection of evidence and a separate component proposal. The server connection is prepared for controlled activation and defaults to off. A suggestion cannot change Intent, operate a Bench control, determine eligibility or Q, accept an offer or release work.
 
 Inactive later stages stay visible and disabled. A tile's declaration that a stage is usable controls navigation; it does not admit a Store inquiry or issue commercial authority. Switching tiles retires current-answer use for the previous project and keeps one project's facts from entering another's request.
 
@@ -1080,16 +1082,27 @@ Apply the [implementation plan](docs/STB-REVISED-IMPLEMENTATION-PLAN.md) §4 and
 
 *Authority category: Current System Behavior*
 
-Run current System checks against a **clean exact pinned Store checkout**:
+Use a clean System checkout with Node 22. Follow the [verification workflow](.github/workflows/verify.yml) for exact checkout revisions and Chromium installation. Under the System root, use clean Store checkout `.store-zero` at `10d36c09ff6e0dac3c098a004821efea81a2b58d` for runtime, Store `.store-zero-docs` at `c4cd6b0d520005bde63223fb7b87b7e6c722d583` for documentary proof and Program `.program` at `ab23b32fa4b72aece9d0a43f60806d9b2cca0a88` for links. Keep provider credentials and approvals unset.
 
 ```sh
-STORE_ZERO_ROOT=/absolute/path/to/clean-pinned-store-checkout npm test
+npm ci
+STORE_ZERO_ROOT="$PWD/.store-zero" STORE_DOCS_ROOT="$PWD/.store-zero-docs" npm test
 npm run build
 test -f .output/server/index.mjs
 npm run typecheck
+npx playwright install --with-deps chromium
 ```
 
-Current verification requires System tests, pinned-Store integration, production build, TypeScript acceptance and the full five-project Chromium exercise. Run the browser exercise against the actual deployed URL as well as the local CI pair before making a production acceptance claim. The deployment verification record in this section identifies the tested releases and observed outcomes.
+Start the two local services using the workflow step “Start the two separate pinned services”. After Store on 8091 and System on 8080 are ready, run both commands from the System root.
+
+```sh
+node scripts/browser-five-jobs.mjs
+STB_BROWSER_BASE=http://127.0.0.1:8080 node scripts/browser-helper.mjs
+```
+
+The first command includes `scripts/browser-component-tool.mjs`. Inspect `artifacts/project-1-current-proof.json`, `artifacts/visual/inspection.json` and the local `artifacts/intake/comparison.json` for the revision, demands, replies and component comparison. The second reports all six entry choices at two widths, project switching, manual recovery, distinct receipt comparisons and malformed or late synthetic responses. To compare landing and independent Home pixels, also set `STB_BEFORE` to an independently served unchanged base URL for the second command. CI runs without that optional comparison. Both suites use real local Store evaluation. Provider doubles test the interface only. Record results against the exact tested revisions.
+
+Run the browser exercise against the actual deployed URL as well as the local CI pair before making a production acceptance claim. The deployment verification record in this section identifies the tested releases and observed outcomes.
 
 ### 14.2 What the test families prove
 
