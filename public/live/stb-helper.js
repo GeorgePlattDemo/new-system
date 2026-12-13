@@ -107,7 +107,7 @@ window.installSTBHelper = function installSTBHelper(doc, readContext) {
   function place() {
     const page = doc.querySelector('.page.on');
     const mode = doc.defaultView.STBGuideScope();
-    if (!mode.door || !page || (!mode.enabled && !mode.used && page.id === 'projects') || ['landing','new-user','professional','returning'].includes(page.id)) return remove();
+    if (!mode.door || !page || ['landing','new-user','professional','returning','projects'].includes(page.id)) return remove();
     const frame = page.querySelector('#window-seat-frame,#outdoor-bench-leg-frame');
     const rail = frame ? frame.contentDocument?.querySelector('.step.on aside[data-guide-id], .view:not([hidden]) aside[data-guide-id]') :
       page.querySelector(':scope > aside.rail');

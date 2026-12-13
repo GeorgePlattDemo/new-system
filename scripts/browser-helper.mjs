@@ -18,29 +18,73 @@ async function open(width,url=base) {
 }
 const guide = '[data-stb-helper]';
 const introductions = {
-  "new-user": "STB Helper can help you turn your idea into a project, understand your options and identify the information you need.",
-  "returning": "STB Helper can help you review your project, understand its controls and explore your options.",
-  "professional": "STB Helper can assist with part requirements, material options, supported processing capabilities and Store responses."
+  "new-user": {
+    "title": "Make what you need.",
+    "lead": "Define the parts for your project without becoming the specialist.",
+    "bullets": [
+      "Choose a project or start your own.",
+      "Fit it to your space, needs and budget.",
+      "See what can be made and what it costs."
+    ],
+    "ground": "Your measurements and choices establish what gets made.",
+    "manual": "Explore and use the project tools.",
+    "assist": "Help me turn my idea into a defined project."
+  },
+  "returning": {
+    "title": "Reuse your work. Don’t repeat it.",
+    "lead": "Start from an existing definition. Change only what you need.",
+    "bullets": [
+      "Review or refine a project.",
+      "Make another with different dimensions or materials.",
+      "Get a fresh Store answer under current conditions."
+    ],
+    "ground": "Your definition remains yours. Availability, capabilities and prices are checked again.",
+    "manual": "Return to the project tools.",
+    "assist": "Help me adapt a project and understand what changes."
+  },
+  "professional": {
+    "title": "Specify once. Get a direct answer.",
+    "lead": "Define the parts without handing over the whole job file.",
+    "bullets": [
+      "Set material, dimensions, quantity and processing requirements.",
+      "Get an answer against available stock and registered machine capabilities.",
+      "Carry the confirmed definition forward without redrawing or reinterpreting it."
+    ],
+    "ground": "Provide only what is needed to evaluate and make the parts. Designed to complement your tools, not replace them.",
+    "manual": "Work directly from my requirements.",
+    "assist": "Assist with requirements, materials and processing options."
+  }
 };
 async function enter(f,door,assisted) {
-  await f.locator('#landing [data-go="'+door+'"]').click();
-  const intro = f.locator('#'+door+' .door-preview p:has(+ button[data-door-forward])');
+  const landing = f.locator('#landing');
+  assert.deepEqual(await landing.locator('.verb b').allInnerTexts(),['YOU CAPTURE','YOU DEFINE','YOU SELECT','STORE ANSWERS','YOU CONFIRM','WE MAKE','YOU BUILD']);
+  assert.ok((await landing.innerText()).includes('Define it once. Nobody downstream should have to redraw it.'));
+  assert.ok((await landing.innerText()).includes('Optional AI assistance. Deterministic answers. You remain in control.'));
+  assert.ok(!(await landing.innerText()).includes('Manufacturing and transactions simulated'));
+  await landing.locator('[data-go="'+door+'"]').click();
+  const intro = f.locator('#'+door+'.on > .main');
   await intro.waitFor({state:'visible'});
-  assert.deepEqual(await intro.locator('span').allInnerTexts(), [
-    introductions[door],
-    'Optional advisory assistance. You remain in control. Live AI is disabled in this demonstration.'
-  ]);
-  await f.getByRole('button',{name:assisted?'Use STB Helper':'Continue on my own',exact:true}).click();
+  const copy = introductions[door];
+  assert.equal(await intro.locator('h1').innerText(),copy.title);
+  assert.equal(await intro.locator('.sub').innerText(),copy.lead);
+  assert.deepEqual(await intro.locator(':scope > ul > li').allInnerTexts(),copy.bullets);
+  assert.ok((await intro.innerText()).includes(copy.ground));
+  assert.deepEqual(await intro.locator('.entry-choices li').allInnerTexts(),[copy.manual,copy.assist]);
+  assert.equal(await intro.locator('[data-coming],button:disabled').count(),0);
+  assert.equal(await intro.locator('[data-door-forward]').count(),2);
+  assert.ok(!(await intro.innerText()).includes('Live AI is disabled in this demonstration'));
+  if(door==='returning') assert.equal(await intro.locator('button[data-canonical-go="my-projects"]').count(),1);
+  await intro.getByRole('button',{name:assisted?'Use STB Helper':'Continue on my own',exact:true}).click();
   await f.locator('#projects.on').waitFor();
-  if(assisted) await f.locator("#projects "+guide).waitFor();
-  assert.equal(await f.locator('#projects '+guide).count(),+assisted);
+  assert.equal(await f.locator('#projects '+guide+',#projects [data-stb-enable]').count(),0);
+  const choice = await f.locator('body').evaluate(()=>({door:window.STBGuideScope().door,enabled:window.STBGuideScope().enabled}));
+  assert.deepEqual(choice,{door,enabled:assisted});
 }
 try {
   for (const width of [390,1366]) {
-    let landing,library;
+    let library;
     if(process.env.STB_BEFORE) {
       const {p,f}=await open(width,process.env.STB_BEFORE);
-      landing=await p.screenshot({animations:'disabled',fullPage:true});
       await f.locator('#landing [data-go=new-user]').click();
       await f.locator('#new-user [data-canonical-go=projects]').click();
       await f.locator('#projects.on').waitFor();
@@ -49,9 +93,12 @@ try {
     }
     for(const door of ['new-user','returning','professional']) for(const assisted of [false,true]){
       const {p,f,intake}=await open(width);
-      if(landing) assert.ok((await p.screenshot({animations:'disabled',fullPage:true})).equals(landing),'landing pixels '+width);
       await enter(f,door,assisted);
-      if(!assisted && library) assert.ok((await p.screenshot({animations:'disabled',fullPage:true})).equals(library),'Home pixels '+width);
+      if(library) assert.ok((await p.screenshot({animations:'disabled',fullPage:true})).equals(library),'Home pixels '+width);
+      await f.locator('#projects [data-start-own-artifact]').click();
+      const board=f.frameLocator('#start-own-proof-frame');
+      await board.locator('#stb-intent-next').click();
+      await board.locator('#stb-price-total').filter({hasText:'$8.62'}).waitFor();
       if(assisted) {
         await f.locator(guide+' summary').click();
         await f.locator(guide+' input').fill('unavailable xyz');
@@ -60,10 +107,6 @@ try {
         await f.locator(guide+' input').press('Escape');
         assert.equal(await f.locator(guide+'[open]').count(),0);
       }
-      await f.locator('#projects [data-start-own-artifact]').click();
-      const board=f.frameLocator('#start-own-proof-frame');
-      await board.locator('#stb-intent-next').click();
-      await board.locator('#stb-price-total').filter({hasText:'$8.62'}).waitFor();
       if(assisted){
         const panel=f.locator(guide);
         await panel.locator('summary').click();
@@ -84,6 +127,7 @@ try {
         await output.filter({hasText:'$9.13'}).waitFor();
         await f.locator('.recovery-nav [data-job-exit="project-library"]').click();
         await f.locator('#projects.on').waitFor();
+        assert.equal(await f.locator('#projects '+guide+',#projects [data-stb-enable]').count(),0);
         for(const [tile,frame] of [['[data-go=alcove-capture]'],['[data-go=window-parts]'],['[data-outdoor-build-artifact]','#outdoor-bench-leg-frame'],['[data-window-seat-artifact]','#window-seat-frame']]){
           await f.locator('#projects .tile'+tile).click();
           const current=(frame?f.frameLocator(frame):f).locator(guide);
@@ -91,6 +135,8 @@ try {
           await current.getByText('Store answer',{exact:true}).click();
           assert.ok(!(await current.getByRole('status').innerText()).includes('$9.13'));
           await f.locator('.recovery-nav [data-job-exit="project-library"]').click();
+          await f.locator('#projects.on').waitFor();
+          assert.equal(await f.locator('#projects '+guide+',#projects [data-stb-enable]').count(),0);
         }
       }
       if(!assisted) {
