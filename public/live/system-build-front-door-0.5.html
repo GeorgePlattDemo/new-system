@@ -171,15 +171,6 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#faf9f7}
     );
 
     const allowed = ['User 1'];
-    // Returning User has one honest local-device destination: previously saved working copies.
-    const returningSaved = doc.querySelector('#returning button[data-coming="Phase 3"]');
-    if (returningSaved) {
-      returningSaved.disabled = false;
-      returningSaved.removeAttribute('aria-disabled');
-      returningSaved.removeAttribute('data-coming');
-      returningSaved.setAttribute('data-canonical-go','my-projects');
-      returningSaved.textContent = 'MY SAVED PROJECTS ON THIS DEVICE';
-    }
     const projectCatalog = {
       'alcove-capture': { key:'alcove', title:'Critical fit · Shelf insert', rootId:'alcove-idea' },
       'window-parts': { key:'plywood', title:'Playhouse arched window', rootId:'playhouse-idea' },
