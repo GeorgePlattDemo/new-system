@@ -164,6 +164,8 @@ async function exerciseGuideProvider() {
     await output.filter({hasText:/Simulation.*8\.62.*9\.13.*counterbore/}).waitFor();
     const {payload,auth}=calls[0];
     assert.equal(auth,false);
+    assert.equal(payload.model,"gpt-6-luna");
+    assert.equal(payload.reasoning.effort,"none");
     assert.equal(payload.store,false);
     assert.equal(payload.text.format.strict,true);
     assert.deepEqual(payload.tools,[]);
