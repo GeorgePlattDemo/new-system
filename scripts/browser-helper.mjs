@@ -17,8 +17,19 @@ async function open(width,url=base) {
   return {p,f,intake};
 }
 const guide = '[data-stb-helper]';
+const introductions = {
+  "new-user": "STB Helper can help you turn your idea into a project, understand your options and identify the information you need.",
+  "returning": "STB Helper can help you review your project, understand its controls and explore your options.",
+  "professional": "STB Helper can assist with part requirements, material options, supported processing capabilities and Store responses."
+};
 async function enter(f,door,assisted) {
   await f.locator('#landing [data-go="'+door+'"]').click();
+  const intro = f.locator('#'+door+' .door-preview p:has(+ button[data-door-forward])');
+  await intro.waitFor({state:'visible'});
+  assert.deepEqual(await intro.locator('span').allInnerTexts(), [
+    introductions[door],
+    'Optional advisory assistance. You remain in control. Live AI is disabled in this demonstration.'
+  ]);
   await f.getByRole('button',{name:assisted?'Use STB Helper':'Continue on my own',exact:true}).click();
   await f.locator('#projects.on').waitFor();
   if(assisted) await f.locator("#projects "+guide).waitFor();

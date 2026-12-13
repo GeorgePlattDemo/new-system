@@ -35,7 +35,7 @@ At Intent offer “Suggest controls”, “Choose controls” and “Edit sugges
 
 ### Published guide and intake boundary
 
-The three introductions let customers choose help before opening a project. The door changes the starting explanation. Everyone uses the same controls and records. No model is needed to enter, change a permitted value, obtain a fresh Store answer or make a customer decision.
+The three introductions let customers choose help before opening a project. Immediately above the two choices, New User introduces idea development, Returning User introduces project review and Professional introduces part requirements and Store responses. All three state “Optional advisory assistance. You remain in control. Live AI is disabled in this demonstration.” Keep this disclosure consistent with provider availability before any future activation. Everyone uses the same controls and records. No model is needed to enter, change a permitted value, obtain a fresh Store answer or make a customer decision.
 
 | Responsibility | Current implementation and boundary |
 |---|---|
