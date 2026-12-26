@@ -36,6 +36,8 @@ This revision replaces the development sequence, first two-node demonstration, t
 
 ## 3. Narrow amendment register
 
+This register preserves the originally adopted amendment locations. Following Rule 5 activation, new shared vocabulary amendments belong in [Program definitions](https://github.com/GeorgePlattDemo/3d-solutions-program/blob/main/docs/DEFINITIONS.md), not in the retained System predecessor.
+
 The documentation references and factual corrections below are adopted together with §4 in each AGENTS.md. The timing column records boundaries. Source, historical evidence and protected README entries remain outside this adoption. A date or heading alone must never promote proposed behavior to implemented behavior.
 
 | Owner and existing path | Exact reference or amendment | Timing |
