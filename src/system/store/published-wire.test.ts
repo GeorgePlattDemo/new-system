@@ -237,7 +237,12 @@ test("the served Start your own runtime names this Store", () => {
   assert.equal(workflow.includes('STORE_ZERO_ORIGIN=.store-zero-docs'),false);
   const programRoot=process.env.PROGRAM_ROOT || new URL('../../../.program',import.meta.url);
   const programHead=execFileSync('git',['rev-parse','HEAD'],{cwd:programRoot,encoding:'utf8'}).trim();
-  assert.equal(workflow.match(/repository: GeorgePlattDemo\/3d-solutions-program\s+ref: ([a-f0-9]{40})/)?.[1],programHead);
+  const programCheckouts=[...workflow.matchAll(/repository: GeorgePlattDemo\/3d-solutions-program\s+ref: ([a-f0-9]{40})\s+path: ([^\s]+)/g)]
+    .map(m=>({revision:m[1],path:m[2]}));
+  assert.deepEqual(programCheckouts,[
+    {revision:programHead,path:'.program'},
+    {revision:'44d4e43a5dffcf42cdcb5ff715027c355864c4f2',path:'.program-definitions'},
+  ],'Historical Program checkout and documentary definitions candidate remain distinct');
   assert.equal(workflow.match(/STORE_ZERO_RELEASE=([a-f0-9]{40})/)?.[1],release);
 });
 

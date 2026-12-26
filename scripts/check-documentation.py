@@ -17,7 +17,7 @@ ROOTS = {
     '3d-solutions-program': Path(os.environ.get('PROGRAM_ROOT', SYSTEM / '.program')).resolve(),
 }
 FROZEN = {
-    'new-system': '150966771d13833c1c84bdd8ae0043cc1f3ecc8c',
+    'new-system': '8fe021607c0274cfdc0aa96478fb4d506a13b0f8',
     'store-zero': 'd15de599d9f86f7354b7a92f56d8ca4136de7ea8',
     '3d-solutions-program': 'da0eea7633c33f516ea68859e406227707e03b56',
 }
@@ -26,6 +26,11 @@ FROZEN = {
 # or substitute current-main README bytes merely to satisfy this assertion.
 # Documentary current proof has its own reviewed Store commit. The runtime
 # checkout in ROOTS remains fixed to System's independently inspected Store.
+# The new definitions source is documentary only, separate from the original Program and Store pins.
+PROGRAM_DEFINITIONS_ROOT = Path(os.environ.get('PROGRAM_DEFINITIONS_ROOT', SYSTEM / '.program-definitions')).resolve()
+PROGRAM_DEFINITIONS_COMMIT = '44d4e43a5dffcf42cdcb5ff715027c355864c4f2'
+PROGRAM_DEFINITIONS_BLOB = '67ef0b248ee6f9efceeae2ec671a02c987e9b2a5'
+SYSTEM_PREDECESSOR_BLOB = '8c9ecaae571b9063415ad3e425cda546d83649f8'
 STORE_DOCS_ROOT = Path(os.environ.get('STORE_DOCS_ROOT', SYSTEM / '.store-zero-docs')).resolve()
 STORE_DOCS_COMMIT = 'c4cd6b0d520005bde63223fb7b87b7e6c722d583'
 STORE_DOCS_README_BLOB = 'd15de599d9f86f7354b7a92f56d8ca4136de7ea8'
@@ -69,7 +74,11 @@ def check(repo, path, target, *, resource=False):
             if len(parts) == 2:
                 dest = ROOTS[parts[1]] / 'README.md'
             elif len(parts) >= 5 and parts[2] in {'blob', 'tree'} and parts[3] == 'main':
-                dest = (STORE_DOCS_ROOT if parts[1] == 'store-zero' and '/'.join(parts[4:]) == STORE_CURRENT_PROOF_PATH else ROOTS[parts[1]]) / '/'.join(parts[4:])
+                subpath = '/'.join(parts[4:])
+                if parts[1] == '3d-solutions-program' and subpath == 'docs/DEFINITIONS.md':
+                    dest = PROGRAM_DEFINITIONS_ROOT / subpath
+                else:
+                    dest = (STORE_DOCS_ROOT if parts[1] == 'store-zero' and subpath == STORE_CURRENT_PROOF_PATH else ROOTS[parts[1]]) / subpath
     if dest is None:
         return # External and immutable sources retain their own identities.
     checked += 1
@@ -82,6 +91,19 @@ def check(repo, path, target, *, resource=False):
             ids.add('readme') # GitHub's repository README container.
         if url.fragment not in ids:
             errors.append(f'{repo}/{path.relative_to(ROOTS[repo])}: missing heading {target}')
+
+# Test the exact candidate (not current main or a local copy) while the common activation PR awaits review.
+# The historical System vocabulary and historical Program checkout remain independently checked.
+if not PROGRAM_DEFINITIONS_ROOT.is_dir():
+    raise SystemExit('Missing Program definitions documentary checkout')
+defs_head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=PROGRAM_DEFINITIONS_ROOT, text=True).strip()
+assert defs_head == PROGRAM_DEFINITIONS_COMMIT, 'Program definitions checkout differs from reviewed revision'
+assert not subprocess.check_output(['git', 'status', '--porcelain'], cwd=PROGRAM_DEFINITIONS_ROOT, text=True).strip(), 'Program definitions checkout not clean'
+for path, expected in [(PROGRAM_DEFINITIONS_ROOT / 'docs/DEFINITIONS.md', PROGRAM_DEFINITIONS_BLOB),
+                       (SYSTEM / 'docs/DEFINITIONS.md', SYSTEM_PREDECESSOR_BLOB)]:
+    raw = path.read_bytes()
+    assert hashlib.sha1(f'blob {len(raw)}\0'.encode() + raw).hexdigest() == expected, f'Definition byte identity changed: {path}'
+assert 'Controlling Program-wide definitions release · STB-DEFINITIONS-2.0' in (PROGRAM_DEFINITIONS_ROOT / 'docs/DEFINITIONS.md').read_text(), 'Reviewed activation release line absent'
 
 # The current public proof is checked against an exact Store documentary
 # checkout, never against the old executable runtime and never by skipping links.

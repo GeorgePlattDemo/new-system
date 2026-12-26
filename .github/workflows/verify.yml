@@ -24,6 +24,12 @@ jobs:
           repository: GeorgePlattDemo/3d-solutions-program
           ref: ab23b32fa4b72aece9d0a43f60806d9b2cca0a88
           path: .program
+      # Independent definitions review artifact; historical Program and runtime Store pins are unchanged.
+      - uses: actions/checkout@v4
+        with:
+          repository: GeorgePlattDemo/3d-solutions-program
+          ref: 44d4e43a5dffcf42cdcb5ff715027c355864c4f2
+          path: .program-definitions
       # Read-only current proof source, distinct from the runtime Store revision above.
       - uses: actions/checkout@v4
         with:

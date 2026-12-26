@@ -38,7 +38,7 @@ Every project uses the same six labels, in the same order:
 
 **Intent → The bench → The Store answers → Your call → We cut it → Pick up & build**
 
-Before the steps sits **Idea**, an unnumbered workspace for what you want and the source information you bring—photos, scans, sketches, descriptions, or prior work; it is not a step, and nothing on it becomes a controlling fact by itself. Intent (step 1) sets this job's scope and carries forward what you already supplied, so nothing known is asked again. The words are defined in [`docs/DEFINITIONS.md`](docs/DEFINITIONS.md).
+Before the steps sits **Idea**, an unnumbered workspace for what you want and the source information you bring—photos, scans, sketches, descriptions, or prior work; it is not a step, and nothing on it becomes a controlling fact by itself. Intent (step 1) sets this job's scope and carries forward what you already supplied, so nothing known is asked again. The words are defined in [Program definitions](https://github.com/GeorgePlattDemo/3d-solutions-program/blob/main/docs/DEFINITIONS.md); [System’s predecessor definitions](docs/DEFINITIONS.md) remain controlling until the Program 2.0 release is activated.
 
 The machine-readable contract is [`public/live/stb-trail-contract.js`](public/live/stb-trail-contract.js). It names all five project tiles. There are no operational trail-rule exemptions. Two declared presentation exceptions preserve that protocol: Window Seat may offer **Intent | One full scroll** on its Idea line; Start your own opens on **Intent**, with its unnumbered Idea intake one back control away.
 
@@ -89,7 +89,7 @@ The Store owns the current registered modeled machine and capability declaration
 | --- | --- | --- |
 | What is current now? | [System architecture and deployment](SYSTEM-MASTER.md#13-application-architecture-and-deployment) | Publication source, Store-pin owner, simulation/commissioning limits, historical pointers |
 | What has actually been proved? | [System verification](SYSTEM-MASTER.md#14-testing-and-verification) | Exact claim, exact identity, exact proof, and explicit gaps |
-| What do shared words mean? | [Definitions](docs/DEFINITIONS.md) | Shared operational meaning across Program, System, and Store |
+| What do shared words mean? | [Program definitions](https://github.com/GeorgePlattDemo/3d-solutions-program/blob/main/docs/DEFINITIONS.md) | Shared operational meaning across Program, System, and Store |
 | What crosses the Store boundary? | [Store communication boundary](SYSTEM-MASTER.md#9-the-store-communication-boundary) | Request/answer boundary and fresh-evaluation rule |
 | How do different users enter the same system? | [Customer journey](SYSTEM-MASTER.md#2-the-customer-journey) | New, returning, and professional entry paths |
 | What happens to source material and records? | [Records and custody](SYSTEM-MASTER.md#11-records-identity-and-custody) | What is retained, shared, or unresolved |
