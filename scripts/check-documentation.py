@@ -17,7 +17,7 @@ ROOTS = {
     '3d-solutions-program': Path(os.environ.get('PROGRAM_ROOT', SYSTEM / '.program')).resolve(),
 }
 FROZEN = {
-    'new-system': '8fe021607c0274cfdc0aa96478fb4d506a13b0f8',
+    'new-system': '1e912b1444cf2ae3773bada473acf50ff1f9be6a',
     'store-zero': 'd15de599d9f86f7354b7a92f56d8ca4136de7ea8',
     '3d-solutions-program': 'da0eea7633c33f516ea68859e406227707e03b56',
 }
