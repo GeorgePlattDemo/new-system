@@ -180,3 +180,9 @@ Checked 2026-10-08 against Store `4cb0c625ac00c62390129b55a52596b52f10decd`:
 Observed in a browser against Store `1cea72c8223b2c738180b230c584c4ab557267ca`, on 2026-10-09:
 
 - 16 in SPF on the 60 in board; 18 in SPF on the 72 in board with the longer-board frame naming `LAST_REMAIN_BELOW_TWO_ROLLER_CONTROL`; an 18 in reply held back until after a 16 in reply did not replace the 16 in answer; an unreachable Store, a reply naming another pin, and a receipt naming another request each showed "Store not reached" with no price; treated SYP came back `GRADE_CHOICE_REQUIRED`.
+
+## Comparing the same requirement across yards
+
+Use the 16-inch centered SPF pair as the common starting point. The [System bridge](https://github.com/GeorgePlattDemo/store-one/blob/main/38-integration/system-bridge.test.mjs) takes an inquiry from this session producer into a separate yard. The [owner workspace](https://github.com/GeorgePlattDemo/user-1) also exercises selective disclosure through StorePort. These are distinct paths. Compare the manifest and features before comparing dollars.
+
+The frozen System rule holds an eight-inch horizontal span as length changes. At 18 inches its angle changes. A supplier exercise that keeps a 30° angle fixed asks a different question. Likewise a pickup reservation cannot stand in for this application's accepted packet, independent lowering or virtual replay. Keep the exact Store pin in the runtime manifest when reproducing these results.
