@@ -30,18 +30,6 @@ const introductions = {
     "manual": "Explore and use the project tools.",
     "assist": "Help me turn my idea into a defined project."
   },
-  "returning": {
-    "title": "Reuse your work. Don’t repeat it.",
-    "lead": "Start from an existing definition. Change only what you need.",
-    "bullets": [
-      "Review or refine a project.",
-      "Make another with different dimensions or materials.",
-      "Get a fresh Store answer under current conditions."
-    ],
-    "ground": "Your definition remains yours. Availability, capabilities and prices are checked again.",
-    "manual": "Return to the project tools.",
-    "assist": "Help me adapt a project and understand what changes."
-  },
   "professional": {
     "title": "Specify once. Get a direct answer.",
     "lead": "Define the parts without handing over the whole job file.",
@@ -61,8 +49,7 @@ async function enter(f,door,assisted) {
   assert.ok((await landing.innerText()).includes('Define it once. Nobody downstream should have to redraw it.'));
   assert.ok((await landing.innerText()).includes('Optional AI assistance. Deterministic answers. You remain in control.'));
   assert.ok(!(await landing.innerText()).includes('Manufacturing and transactions simulated'));
-  if (door !== 'returning') await landing.locator('[data-go="'+door+'"]').click();
-  // Explicit legacy deep link keeps the original advisory/manual paths testable.
+  await landing.locator('[data-go="'+door+'"]').click();
   const intro = f.locator('#'+door+'.on > .main');
   await intro.waitFor({state:'visible'});
   const copy = introductions[door];
@@ -74,7 +61,6 @@ async function enter(f,door,assisted) {
   assert.equal(await intro.locator('[data-coming],button:disabled').count(),0);
   assert.equal(await intro.locator('[data-door-forward]').count(),2);
   assert.ok(!(await intro.innerText()).includes('Live AI is disabled in this demonstration'));
-  if(door==='returning') assert.equal(await intro.locator('button[data-canonical-go="my-projects"]').count(),1);
   await intro.getByRole('button',{name:assisted?'Use STB Helper':'Continue on my own',exact:true}).click();
   await f.locator('#projects.on').waitFor();
   assert.equal(await f.locator('#projects '+guide+',#projects [data-stb-enable]').count(),0);
@@ -83,15 +69,16 @@ async function enter(f,door,assisted) {
 }
 try {
   for (const width of [390,1366]) {
-    // Check both real System controls navigate the top-level browser to the exact owner-held destination.
-    // Stub only the external document so CI does not depend on a deployed User-1.
     const destination = 'https://user-1-production-9485a3c4.up.railway.app/index.html?from=system#returning';
-    for (const [suffix, selector] of [['', '#landing [data-go="returning"]'],
-      ['/live/system-build-current.html#returning', '#returning [data-canonical-go="my-projects"]']]) {
-      const {p,f} = await open(width, suffix ? new URL(suffix,base).href : base);
+    for (const bookmark of [false,true]) {
+      const {p,f} = await open(width);
+      assert.equal(await f.locator('#returning,#saved,#my-projects').count(),0);
       await p.route('https://user-1-production-9485a3c4.up.railway.app/**', r =>
         r.fulfill({contentType:'text/html',body:'<!doctype html><title>Returning destination</title>'}));
-      await Promise.all([p.waitForURL(destination),f.locator(selector).click()]);
+      await Promise.all([p.waitForURL(destination), bookmark
+        ? p.goto(new URL('/live/system-build-current.html?bookmark=1#returning',base).href).catch(e => {
+          if (!e.message.includes('ERR_ABORTED')) throw e;
+        }) : f.locator('#landing [data-home-record]').click()]);
       assert.equal(p.url(),destination);
       await p.close();
     }
@@ -104,9 +91,8 @@ try {
       library=await p.screenshot({animations:'disabled',fullPage:true});
       await p.close();
     }
-    for(const door of ['new-user','returning','professional']) for(const assisted of [false,true]){
-      const {p,f,intake}=await open(width,door==='returning'
-        ? new URL('/live/system-build-current.html#returning',base).href : base);
+    for(const door of ['new-user','professional']) for(const assisted of [false,true]){
+      const {p,f,intake}=await open(width);
       await enter(f,door,assisted);
       if(library) assert.ok((await p.screenshot({animations:'disabled',fullPage:true})).equals(library),'Home pixels '+width);
       await f.locator('#projects [data-start-own-artifact]').click();

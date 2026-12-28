@@ -178,12 +178,7 @@
 
 .transaction{--border2:var(--border-accent);--warnbg:#fdf6e3} .transaction.page.on{grid-template-columns:minmax(0,1fr) 172px}.transaction .bottom{flex-wrap:wrap} .recovery-nav{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0 12px}.recovery-nav[hidden]{display:none}.recovery-nav button{font:inherit;font-size:10px;border:1px solid var(--border);border-radius:5px;background:var(--surface);color:var(--text2);padding:5px 8px;cursor:pointer}.recovery-nav button[aria-current="step"]{background:var(--tint);color:var(--accent)}.door-preview button[disabled]{cursor:default;opacity:.72}.door-next{margin-top:28px;padding-top:16px;border-top:1px solid var(--border)}.door-next .btns{margin-top:10px}@media(max-width:760px){.transaction.page.on{display:block}}
 
-.demo-account-gate{margin-top:20px;padding-top:14px;border-top:1px solid var(--border)}
-.demo-account-buttons button{font-weight:600}
-.demo-active-account{grid-column:1/-1;padding:9px 14px;border-bottom:1px solid var(--border);background:var(--tint);font-size:11.5px;color:var(--text2)}
-.demo-active-account b{color:var(--accent)}
-.demo-empty-projects{padding:28px 26px;border-right:1px solid var(--border);min-height:360px}
-@media(max-width:760px){.demo-empty-projects{border-right:0;border-bottom:1px solid var(--border)}}
+
 .coming-tag{margin-left:6px;font-size:9px;letter-spacing:.08em;color:var(--text3);border:1px solid var(--border);border-radius:4px;padding:0 4px;vertical-align:1px}button[data-coming]{cursor:not-allowed;opacity:.55}.door-forward{margin-top:22px}.door-forward button,button[data-door-forward]{font-weight:600}.rail .later-hd{margin-top:18px}.rail .row.later b{color:var(--text2)}.cyclerun{margin:14px 0 0;padding:12px 14px;border:1px solid var(--border);border-radius:8px;background:var(--surface,#fff)}.cyclerun .cyclehd{margin:0 0 8px;font-size:10.5px;font-weight:600;letter-spacing:.07em;color:var(--text2)}.cyclegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 14px}.cyclegrid div{display:flex;justify-content:space-between;gap:8px;font-size:12px;border-bottom:1px dotted var(--border);padding:3px 0}.cyclegrid .cycletotal{grid-column:1/-1;border-bottom:0;font-size:13px}.cyclegrid span{color:var(--text2)}.cyclerun .cycleline{margin:8px 0 0;font-size:11px;color:var(--text2)}
 /* One Alcove definition: the Bench presents Intent's same wood and spot controls, and Store's price. */
 #alcove-config .alcove-visual-stage{border:1px solid var(--border-accent);border-radius:12px;background:var(--surface);padding:12px}
@@ -203,7 +198,7 @@
 #alcove-config .alcove-bench-spot .dim{font-size:11px}
 #alcove-config .alcove-bench-spot #spot-inset{margin:8px 0 0!important;display:flex;flex-wrap:wrap;gap:12px}
 @media(max-width:760px){#alcove-config .alcove-wood-on-bench .swatches{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.entry-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.entry-choices button{width:100%;min-height:44px;text-align:center}.entry-choices ul{margin:8px 0 0;font-size:13px}.entry-saved{margin:18px 0 0}.entry-saved button{border:0;background:none;color:var(--accent);padding:6px 0;text-decoration:underline;font-size:12px}@media(max-width:460px){.entry-choices{grid-template-columns:1fr;gap:14px}}
+.entry-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.entry-choices button{width:100%;min-height:44px;text-align:center}.entry-choices ul{margin:8px 0 0;font-size:13px}@media(max-width:460px){.entry-choices{grid-template-columns:1fr;gap:14px}}
 </style>
 <link rel="stylesheet" href="stb-intent-kit.css?v=1">
 <script src="stb-intent-kit.js?v=demo-checkout-20261011"></script>
@@ -212,17 +207,15 @@
 <div class="wrap">
 
 <nav class="recovery-nav" aria-label="Build pages" hidden><button data-go="landing">Landing</button><button data-go="projects">Projects</button><button data-go="intake">Bring what you have</button><button data-go="alcove-capture">Scan</button><button data-go="alcove-config">Configure</button><button data-go="store">Store</button><button data-go="alcove-review">Review</button><button data-go="request">Request</button><button data-go="yard">Yard</button><button data-go="terms">Terms</button><button data-go="recap">Recap</button><button data-go="record">Record</button></nav>
-<section class="page on" id="landing"><div class="main"><h1>SCAN TO BUILD</h1><p class="sub">Your idea. Your measurements. Your parts.</p><p class="verb"><b>YOU CAPTURE</b><span class="dim">Scan the space, or start from a sketch, drawing or idea.</span></p><p class="verb"><b>YOU DEFINE</b><span class="dim">The parts you need.</span></p><p class="verb"><b>YOU SELECT</b><span class="dim">Material, size and options.</span></p><p class="verb"><b>STORE ANSWERS</b><span class="dim">What can be made, what is available and what it costs.</span></p><p class="verb"><b>YOU CONFIRM</b><span class="dim">What you want made.</span></p><p class="verb"><b>WE MAKE</b><span class="dim">Parts to your confirmed definition, within stated capabilities.</span></p><p class="verb"><b>YOU BUILD</b><span class="dim">Your project.</span></p><p>Define it once. Nobody downstream should have to redraw it.</p><p class="dim">Optional AI assistance. Deterministic answers. You remain in control.</p><p style="font-size:13px;font-weight:600;letter-spacing:.05em;color:var(--text2);margin:0">HOW ARE YOU STARTING?</p><div class="btns"><button data-go="new-user">NEW USER</button><button data-go="returning">RETURNING USER</button><button data-go="professional">PROFESSIONAL</button></div></div><aside class="rail"><p class="hd">BUILD GUIDE</p><p class="goal">Goal</p><div class="row"><b>Say what this is</b><span>One screen, no scrolling to understand it.</span></div><div class="row"><b>Show who does what</b><span>Four steps are yours, one is ours.</span></div><div class="row"><b>Make the seam visible</b><span>The definition reaches the cut unchanged.</span></div><div class="row"><b>Offer three ways in</b><span>Same road after. Different opening.</span></div></aside></section>
+<section class="page" id="landing"><div class="main"><h1>SCAN TO BUILD</h1><p class="sub">Your idea. Your measurements. Your parts.</p><p class="verb"><b>YOU CAPTURE</b><span class="dim">Scan the space, or start from a sketch, drawing or idea.</span></p><p class="verb"><b>YOU DEFINE</b><span class="dim">The parts you need.</span></p><p class="verb"><b>YOU SELECT</b><span class="dim">Material, size and options.</span></p><p class="verb"><b>STORE ANSWERS</b><span class="dim">What can be made, what is available and what it costs.</span></p><p class="verb"><b>YOU CONFIRM</b><span class="dim">What you want made.</span></p><p class="verb"><b>WE MAKE</b><span class="dim">Parts to your confirmed definition, within stated capabilities.</span></p><p class="verb"><b>YOU BUILD</b><span class="dim">Your project.</span></p><p>Define it once. Nobody downstream should have to redraw it.</p><p class="dim">Optional AI assistance. Deterministic answers. You remain in control.</p><p style="font-size:13px;font-weight:600;letter-spacing:.05em;color:var(--text2);margin:0">HOW ARE YOU STARTING?</p><div class="btns"><button data-go="new-user">NEW USER</button><button type="button" data-home-record onclick="window.top.location.assign('https://user-1-production-9485a3c4.up.railway.app/index.html?from=system#returning')">RETURNING USER</button><button data-go="professional">PROFESSIONAL</button></div></div><aside class="rail"><p class="hd">BUILD GUIDE</p><p class="goal">Goal</p><div class="row"><b>Say what this is</b><span>One screen, no scrolling to understand it.</span></div><div class="row"><b>Show who does what</b><span>Four steps are yours, one is ours.</span></div><div class="row"><b>Make the seam visible</b><span>The definition reaches the cut unchanged.</span></div><div class="row"><b>Offer three ways in</b><span>Same road after. Different opening.</span></div></aside></section>
 
 <section class="page" id="new-user"><div class="main"><h1>Make what you need.</h1><p class="sub">Define the parts for your project without becoming the specialist.</p><ul><li>Choose a project or start your own.</li><li>Fit it to your space, needs and budget.</li><li>See what can be made and what it costs.</li></ul><p>Your measurements and choices establish what gets made.</p><div class="door-next"><div class="entry-choices"><div><button type="button" data-canonical-go="projects" data-door-forward="true">Continue on my own</button><ul><li>Explore and use the project tools.</li></ul></div><div><button type="button" data-door-forward="true" data-helper-go="projects">Use STB Helper</button><ul><li>Help me turn my idea into a defined project.</li></ul></div></div></div></div><aside class="rail"><p class="hd">BUILD GUIDE</p><p class="goal">Goal</p><div class="row"><b>Name the category</b><span>Not a store. Not a catalogue.</span></div><div class="row"><b>Set expectation once</b><span>Made to your numbers, not picked off a shelf.</span></div><div class="row"><b>Make confirm mean something</b><span>Nothing to return, so the step matters.</span></div><div class="row"><b>Hand over responsibility</b><span>Your numbers, your parts. No scolding.</span></div></aside></section>
 
-<section class="page" id="returning"><div class="main"><h1>Reuse your work. Don’t repeat it.</h1><p class="sub">Start from an existing definition. Change only what you need.</p><ul><li>Review or refine a project.</li><li>Make another with different dimensions or materials.</li><li>Get a fresh Store answer under current conditions.</li></ul><p>Your definition remains yours. Availability, capabilities and prices are checked again.</p><div class="door-next"><div class="entry-choices"><div><button type="button" data-canonical-go="projects" data-door-forward="true">Continue on my own</button><ul><li>Return to the project tools.</li></ul></div><div><button type="button" data-door-forward="true" data-helper-go="projects">Use STB Helper</button><ul><li>Help me adapt a project and understand what changes.</li></ul></div></div><p class="entry-saved"><button type="button" data-canonical-go="my-projects">MY SAVED PROJECTS ON THIS DEVICE</button></p></div></div><aside class="rail"><p class="hd">BUILD GUIDE</p><p class="goal">Goal</p><div class="row"><b>Don't start over</b><span>Everything saved is still saved.</span></div><div class="row"><b>Trust what's saved</b><span>Nothing edited in the background.</span></div><div class="row"><b>Second one is easy</b><span>Same project, new numbers.</span></div><div class="row"><b>Parts stay orderable</b><span>Replace one, not all.</span></div></aside></section>
 
-<section class="page" id="saved"><div class="main"><h1>Open a project</h1><p class="sub">This public acceptance surface does not persist your local project record.</p><p>Your actual application keeps local project state. This page proves the visible route and navigation without pretending a saved project exists here.</p><div class="btns"><button data-go="projects">START SOMETHING NEW</button></div></div><aside class="rail"><p class="hd">BUILD GUIDE</p><p class="goal">Do not fake saved state</p><div class="row"><b>Visible route</b><span>The button works and tells the truth.</span></div><div class="row"><b>Local record stays local</b><span>This review page does not invent it.</span></div></aside></section>
 
 <section class="page" id="professional"><div class="main"><h1>Specify once. Get a direct answer.</h1><p class="sub">Define the parts without handing over the whole job file.</p><ul><li>Set material, dimensions, quantity and processing requirements.</li><li>Get an answer against available stock and registered machine capabilities.</li><li>Carry the confirmed definition forward without redrawing or reinterpreting it.</li></ul><p>Provide only what is needed to evaluate and make the parts. Designed to complement your tools, not replace them.</p><div class="door-next"><div class="entry-choices"><div><button type="button" data-canonical-go="projects" data-door-forward="true">Continue on my own</button><ul><li>Work directly from my requirements.</li></ul></div><div><button type="button" data-door-forward="true" data-helper-go="projects">Use STB Helper</button><ul><li>Assist with requirements, materials and processing options.</li></ul></div></div></div></div><aside class="rail"><p class="hd">BUILD GUIDE</p><p class="goal">Goal</p><div class="row"><b>Reduce friction</b><span>Send the least that works.</span></div><div class="row"><b>Save time</b><span>No re-drawing, no re-quoting.</span></div><div class="row"><b>Plan end early</b><span>Decide the handoff before the job starts.</span></div><div class="row"><b>Offer organization tool</b><span>Part records his customer keeps.</span></div></aside></section>
 
-<section class="page" id="projects"><div class="demo-active-account" data-demo-active-account><span>ACTIVE DEMO ACCOUNT</span> · <b id="demo-active-account-name">USER 1</b> · <span>MY PROJECTS</span></div><div class="demo-empty-projects" id="demo-empty-projects" hidden><h2>MY PROJECTS</h2><p><b id="demo-empty-account-name">USER 1</b> has no saved projects in this public walkthrough.</p><p class="dim">That is deliberate: changing accounts does not expose User 1's private project fixtures.</p><div class="btns"><button data-go="start-own">+ START ANOTHER PROJECT</button></div></div><div class="split"><div class="ribbon">
+<section class="page" id="projects"><div class="split"><div class="ribbon">
 <button class="tile first" data-go="start-own" title="Start your own project"><img class="tile-art" src="assets/project-tiles/start-your-own.webp" alt="Crossed hand saw and spirit level above a wooden board"><span class="t1">Start your own</span><span class="t2">Board, sketch, or file</span></button>
 <button class="tile" data-go="alcove-capture" title="Critical fit"><svg viewBox="0 0 100 72"><rect width="100" height="72" fill="#f3ece1"/><g transform="skewY(-7) translate(0 9)"><rect x="16" y="6" width="68" height="54" fill="#c89b62"/><rect x="20" y="10" width="60" height="46" fill="#e8d4b4"/><g fill="#c89b62"><rect x="20" y="22" width="60" height="3.5"/><rect x="20" y="36" width="60" height="3.5"/><rect x="20" y="50" width="60" height="3.5"/></g><rect x="16" y="6" width="68" height="54" fill="none" stroke="#9a7343" stroke-width="1.4"/></g></svg><span class="t1">Critical fit</span><span class="t2">Shelf insert</span></button>
 <button class="tile" data-go="window-parts" title="Plywood curvilinear shapes · dimensional definition"><img class="tile-art" src="assets/project-tiles/plywood-curvilinear-shapes.webp" alt="Plywood sheet with a centered curvilinear arched cutout"><span class="t1">Plywood curvilinear shapes</span><span class="t2">Sheet stream shapes definition</span></button>
@@ -687,38 +680,12 @@ if(alcoveStorePrice&&alcoveBenchPrice){
   new MutationObserver(mirrorPrice).observe(alcoveStorePrice,{childList:true,subtree:true,characterData:true});
   mirrorPrice();
 }
-const entryAliases={define:'alcove-config',review:'alcove-config',next:'store'};const fragment=location.hash.slice(1);const entry=entryAliases[fragment]||fragment;show(pages.some(p=>p.id===entry)?entry:'landing',false);
+const entryAliases={define:'alcove-config',review:'alcove-config',next:'store'};const fragment=location.hash.slice(1);const entry=entryAliases[fragment]||fragment;
+// The outer System shell mounts the requested tools after it registers the project state adapters.
+let awaitingTools = false;
+try { awaitingTools = !!window.top.document.documentElement.dataset.opening; } catch {}
+if (!awaitingTools) show(pages.some(p=>p.id===entry)?entry:'landing',false);
 </script>
 
-<script>
-(function(){
-  const key='stb-review-demo-account';
-  const allowed=['User 1'];
-  function renderAccount(name){
-    if(!allowed.includes(name)) name='User 1';
-    const active=document.getElementById('demo-active-account-name');
-    if(active) active.textContent=name.toUpperCase();
-    const emptyName=document.getElementById('demo-empty-account-name');
-    if(emptyName) emptyName.textContent=name.toUpperCase();
-    const projects=document.getElementById('projects');
-    if(!projects) return;
-    const split=projects.querySelector(':scope > .split');
-    const empty=document.getElementById('demo-empty-projects');
-    const showUser1=name==='User 1';
-    if(split) split.hidden=!showUser1;
-    if(empty) empty.hidden=showUser1;
-  }
-  document.addEventListener('click',function(event){
-    const button=event.target.closest('[data-demo-account]');
-    if(!button) return;
-    const name=button.getAttribute('data-demo-account');
-    if(!allowed.includes(name)) return;
-    localStorage.setItem(key,name);
-    renderAccount(name);
-  });
-  const stored=localStorage.getItem(key);
-  renderAccount(allowed.includes(stored)?stored:'User 1');
-})();
-</script>
 </body>
 </html>

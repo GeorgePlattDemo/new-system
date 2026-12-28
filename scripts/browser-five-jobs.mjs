@@ -307,6 +307,9 @@ try {
     assert.equal(await visibleChain.locator('[data-terms-event="arrived"]').isVisible(),true);
     assert.ok((await visibleChain.innerText()).includes(answer.evaluationReceipt.receiptHash.slice(0,16)),label+': receipt must be visible without expansion');
     await accept.click();
+    // Wait for the recorded decision before querying its packet.
+    const yard=surface.locator('[data-terms-action="yard"]:visible');
+    await yard.waitFor({timeout:15000});
     {
       const exported=await surface.locator('body').evaluate(async (_body,projectId)=>{
         let owner=window;
@@ -356,8 +359,6 @@ try {
       }
       console.log(JSON.stringify({project:label,packetId:packet.packetId,packetHash:evidence.localJob.packetHash,machineHttp:http,lowering:evidence.status,replay:evidence.run.status,physicalAdmission:evidence.admission.status}));
     }
-    const yard=surface.locator('[data-terms-action="yard"]:visible');
-    await yard.waitFor({timeout:15000});
     assert.equal(await nav.getByRole('button',{name:stages[4],exact:true}).isEnabled(),true);
     assert.equal(await nav.getByRole('button',{name:stages[5],exact:true}).isDisabled(),true);
     await nav.getByRole('button',{name:stages[3],exact:true}).click();
@@ -1132,9 +1133,9 @@ try {
       // F12: save the actual edited, now-refused Playhouse definition as a working copy.
       const save=content.locator('#playhouse-store [data-canonical-preview-action="save-changes"]');
       await save.click();
-      await content.locator('#my-projects').waitFor({state:'visible'});
-      assert.match(await content.locator('#canonical-my-projects-intro').innerText(),/SAVED ON THIS DEVICE/);
-      let savedRow=content.locator('#my-projects [data-owned-project-id]');
+      await content.locator('#wood-recovery').waitFor({state:'visible'});
+      assert.match(await content.locator('#wood-status').innerText(),/SAVED ON THIS DEVICE/);
+      let savedRow=content.locator('#wood-recovery [data-owned-project-id]');
       assert.equal(await savedRow.count(),1,'The saved project must exist as an actual selectable copy');
       await savedRow.click();
       await content.locator('#playhouse-idea').waitFor({state:'visible'});
@@ -1155,8 +1156,8 @@ try {
       // The public Returning User door now opens the external owner-held matrix (tested separately).
       // One fresh document load tests persistence without loading the entire runtime twice.
       await page.goto(new URL('/live/system-build-current.html?restore-saved=1#my-projects',base).href);
-      await content.locator('#my-projects').waitFor({state:'visible'});
-      savedRow=content.locator('#my-projects [data-owned-project-id]');
+      await content.locator('#wood-recovery').waitFor({state:'visible'});
+      savedRow=content.locator('#wood-recovery [data-owned-project-id]');
       assert.equal(await savedRow.count(),1,'A new browser page load must retain the same saved copy');
       await savedRow.click();
       await content.locator('#playhouse-idea').waitFor({state:'visible'});
