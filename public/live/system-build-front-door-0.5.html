@@ -553,6 +553,13 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#faf9f7}
     win.back = canonicalBack;
 
     doc.addEventListener('click', event => {
+      // One public front door; the owner-held record remains on its own origin.
+      if (event.target.closest('#landing [data-go="returning"], #returning [data-canonical-go="my-projects"]')) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        win.top.location.assign('https://user-1-production-9485a3c4.up.railway.app/index.html?from=system#returning');
+        return;
+      }
       const action = event.target.closest('[data-canonical-preview-action]');
       if (action) {
         event.preventDefault();
