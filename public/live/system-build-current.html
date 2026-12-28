@@ -4644,6 +4644,9 @@ import('./shared/tile-host-admission-contract.mjs?v=demo-checkout-20261011').the
     if (!canonicalJourneyReady()) return false;
     doc.documentElement.dataset.canonicalJourneyVersion = canonicalJourney.version;
     if(window.location.hash === '#projects')win.show('projects');
+    // Explicit recovery routes for the unchanged original project records/tools.
+    if(window.location.hash === '#returning')win.show('returning');
+    if(window.location.hash === '#my-projects')win.show('my-projects');
     return true;
   };
 
