@@ -7,9 +7,13 @@
 <meta name="stb-canonical-build" content="front-door-0.8">
 <style>
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#faf9f7}
-#stb-current{display:block;width:100%;height:100%;border:0;background:#faf9f7}
+body{display:flex;flex-direction:column}#stb-current{display:block;width:100%;flex:1;min-height:0;border:0;background:#faf9f7}
 .home-record-return{display:block;box-sizing:border-box;height:38px;padding:8px 16px;color:#001489;background:#fff;font:600 15px/22px system-ui,sans-serif}
-.home-record-return + #stb-current{height:calc(100% - 38px)}
+
+#home-build-action{display:flex;align-items:center;gap:10px;padding:5px 12px;background:#fff;font:14px system-ui;box-sizing:border-box;min-height:38px}
+#home-build-action[hidden]{display:none}
+#home-build-action button{font:inherit;padding:5px 10px;cursor:pointer}
+
 </style>
 <script>
   // Resolve bookmarks before creating the nested application.
@@ -23,12 +27,15 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#faf9f7}
 
 </head>
 <body>
+<div id="home-build-action" hidden><button type="button">Save this version to my home record</button><span role="status"></span></div>
 <iframe id="stb-current" title="Scan-to-Build System" src="system-build-front-door-0.5.html?v=public-conformance-20261017&home=1"></iframe>
 <script src="stb-canonical-journey.js?v=demo-checkout-20261011"></script>
 <script src="stb-store-client.js?v=demo-checkout-20261011"></script>
 <script src="stb-user-defined-board-runtime-bridge.js?v=demo-checkout-20261011"></script>
 <script type="module">
 import * as startOwnAnswer from "./stb-start-own-answer.mjs?v=demo-checkout-20261011";
+import { attachToHome } from "./shared/home-record-handoff.mjs";
+window.STBAttachToHome = attachToHome;
 window.STBStartOwnAnswer = startOwnAnswer;
 </script>
 <script src="stb-commercial-sequence.js?v=demo-checkout-20261011"></script>
@@ -236,7 +243,7 @@ import('./shared/tile-host-admission-contract.mjs?v=demo-checkout-20261011').the
     // while asking), the answer inquire() returned, and the failure if the ask did not come back. The bench reads it
     // only through STBStartOwnAnswer.benchAnswer(); renderStartOwnBench redraws the bench whenever it changes.
     const startOwnLive = { token:0, revision:null, admission:null, asking:false, askedRevisionId:null, answer:null, failure:null, blocking:[] };
-    let readBoardView = () => null, readBoardRevision = () => null;
+    let readBoardView = () => null, readBoardRevision = () => null, readBoardDefinition = () => null;
     // Two receipt summaries for explanation only. Never reused for admission or price.
     let latestBoard = null, priorBoard = null;
     function keepBoardComparison(view, demand) {
@@ -1047,6 +1054,7 @@ import('./shared/tile-host-admission-contract.mjs?v=demo-checkout-20261011').the
                 return definition;
               };
               readBoardRevision = () => startOwnRevision(currentUser1Definition);
+              readBoardDefinition = () => currentUser1Definition;
               readBoardView = () => benchViewOf(currentUser1Definition);
               renderStartOwnBench = () => renderBench(currentUser1Definition);
 
@@ -3635,7 +3643,40 @@ import('./shared/tile-host-admission-contract.mjs?v=demo-checkout-20261011').the
     }
     // The base page's show() marks every nav button that targets the shown page; a tile on the host is redrawn from
     // its last validated message, so exactly one step stays current.
+    const homeBuildAction = document.getElementById('home-build-action');
+    const homeBuildStatus = text => homeBuildAction.querySelector('[role=status]').textContent = text;
+    function updateHomeBuildAction(pageId = tileHostShownPage()) {
+      homeBuildAction.hidden = !trailContract.tiles.find(t => t.id === activeJourneyProject)?.pages.includes(pageId);
+      if (homeBuildAction.hidden) homeBuildStatus('');
+    }
+    homeBuildAction.querySelector('button').onclick = () => {
+      try {
+        const tile = activeJourneyProject;
+        if (!trailContract.tiles.find(t => t.id === tile)?.pages.includes(tileHostShownPage())) return;
+        let revision, definition, answer;
+        if (tile === 'start-own') {
+          revision = readBoardRevision(); definition = readBoardDefinition();
+          answer = readBoardView()?.current ? startOwnLive.answer : null;
+        } else if (tile === 'alcove') {
+          revision = win.STBAlcoveLive?.revision(); answer = alcoveCurrentAnswer();
+          const admission = win.STBAlcoveLive?.admission();
+          definition = admission?.definitionRevisionId === revision?.definitionRevisionId ? win.STBAlcoveLive.definition() : null;
+        } else if (tile === 'playhouse') {
+          revision = win.STBPlayhouseLive?.revision(); definition = win.STBPlayhouseLive?.definition(); answer = s001CurrentAnswer();
+        } else {
+          const child = tileHosts.get(tile)?.frame?.()?.contentWindow;
+          const api = tile === 'outdoor' ? child?.STBOutdoorPicnic : child?.STBWindowSeat;
+          revision = api?.revision(); definition = api?.request(); answer = api?.homeRecordAnswer();
+        }
+        const services = window.STBAdditionalServices?.selection(tile) || [];
+        if (revision?.tileId !== tile) throw Error('No identified definition on this page.');
+        window.STBAttachToHome({tile, revision, definition:definition ?? null,
+          answer:answer?.definitionRevisionId === revision.definitionRevisionId ? answer : null,
+          services}, homeBuildStatus);
+      } catch (error) { homeBuildStatus(error.message || 'Could not attach this version.'); }
+    };
     function tilePageShown(pageId) {
+      updateHomeBuildAction(pageId);
       applyTileHostNav();
       const owner = trailContract.tiles.find(tile => tile.pages.includes(pageId));
       tileHosts.get(owner?.id)?.shown?.(pageId);
@@ -4432,6 +4473,7 @@ import('./shared/tile-host-admission-contract.mjs?v=demo-checkout-20261011').the
       const nextJourneyProject = projectId || null;
       if (activeJourneyProject !== nextJourneyProject) { latestBoard = priorBoard = null; proofHandoff = null; startOwnTerms?.invalidate(); }
       activeJourneyProject = nextJourneyProject;
+      updateHomeBuildAction();
       if (activeJourneyProject) doc.documentElement.dataset.activeJourneyProject = activeJourneyProject;
       else delete doc.documentElement.dataset.activeJourneyProject;
 
@@ -4668,6 +4710,11 @@ import('./shared/tile-host-admission-contract.mjs?v=demo-checkout-20261011').the
       back.className = 'home-record-return';
       shell.before(back);
     }
+    // Front-door saved-copy navigation also changes the real page class without calling the host show wrapper.
+    new MutationObserver(changes => {
+      if (changes.some(change => change.target.classList.contains('page'))) updateHomeBuildAction();
+    }).observe(doc.body, {subtree:true, attributes:true, attributeFilter:['class']});
+    updateHomeBuildAction();
     delete document.documentElement.dataset.opening;
     return true;
   };

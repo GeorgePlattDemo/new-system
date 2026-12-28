@@ -1,3 +1,4 @@
+import { attachToHome } from "./shared/home-record-handoff.mjs";
 import { admit, inquire } from "./shared/tile-host-admission-contract.mjs";
 import { STATUS } from "./shared/definition-contract.mjs";
 
@@ -637,6 +638,20 @@ $("packet").addEventListener("click", async () => {
   download("component-accepted-packet.json", result.packet);
 });
 $("record").addEventListener("click", () => download("component-owner-record.json", record));
+$("attach-home").addEventListener("click", () => {
+  const status = text => $("attach-status").textContent = text;
+  if (!current || JSON.stringify(current.snapshot) !== JSON.stringify(fieldValues()) ||
+      JSON.stringify(current.remaining) !== JSON.stringify(decisions())) {
+    status("Prepare the current component definition first. No Store answer is required.");
+    return;
+  }
+  const d = current.definition;
+  attachToHome({tile: toolId, revision: {definitionRevisionId:d.revision,
+    tileId:toolId, facts:{"component-definition":{value:d.payload.definition,status:"CONFIRMED"},
+      "component-manifest":{value:d.manifest,status:"DERIVED"}}},
+    definition:d, answer:current.body ? {definitionRevisionId:d.revision,body:current.body}:null,
+    services:[]}, status);
+});
 try {
   const response = await fetch("/api/component-definition", { cache: "no-store" });
   if (!response.ok) throw new Error("COMPONENT_REGISTRATION_UNAVAILABLE");

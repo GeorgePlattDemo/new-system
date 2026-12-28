@@ -1779,6 +1779,7 @@ window.STBWindowSeat=Object.freeze({version:'0.9',
   /* Asks about a revision through the same admission as the page; a blocked one never reaches the Store. */
   inquire:rv=>askStore(rv).then(a=>clone(a)),
   hostMessage:()=>C?hostMessage():null,
+  homeRecordAnswer:()=>!S.asking&&!S.error&&answerCurrent()?clone(S.answer):null,
   guideResult:()=>{
     if(S.asking || S.error || !answerCurrent()) return null;
     const v = storeView();
