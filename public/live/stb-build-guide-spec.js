@@ -335,32 +335,6 @@
   const PAGES=Object.freeze({
     landing:lines('',['Say what this is','Show who does what','Make the seam visible','Offer three ways in']),
     'new-user':lines('',['Orient once','Don’t trap people','Play without an account'],['THIS DEVICE','EMAIL / SIGN IN']),
-    'my-projects':lines('Resume the identified job.',[
-      'Show the saved version and its last real event. No “done” badge.',
-      'Old Store answers are history. Refresh.',
-      'Changes fork. The source record stays.',
-      'Device storage ≠ account.'
-    ]),
-    archive:lines('Read the handoff record.',[
-      'Real events. Simulated ones marked. Missing ones shown.',
-      'Parts and included work. No kit promises.',
-      'Reopening grants nothing.',
-      'Custody ≠ site fit.'
-    ]),
-    returning:lines('Resume cleanly',[
-      ['Don’t start over','Saved project stays saved.'],
-      ['Refresh outside facts','Old Store answers are history.'],
-      ['Fork changes','New work gets a new version.'],
-      ['Still demo-only','Named users are not real auth.']
-    ],[
-      ['MY PROJECTS ON THIS DEVICE','Device-held history. Resume or fork an identified version.'],
-      ['OPEN A SAVED PROJECT FILE','Imported history. Check the digest; never promote an old answer to current.']
-    ]),
-    saved:lines('Find the right record.',[
-      'Show the version.',
-      'Last real event, not “done.”',
-      'Demo records ≠ accounts.'
-    ]),
     professional:lines('Bring work in',[
       ['Import, don’t bless','A plan is evidence, not truth.'],
       ['Keep provenance','Know what came from where.'],

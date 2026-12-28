@@ -8,10 +8,22 @@
 <style>
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#faf9f7}
 #stb-current{display:block;width:100%;height:100%;border:0;background:#faf9f7}
+.home-record-return{display:block;box-sizing:border-box;height:38px;padding:8px 16px;color:#001489;background:#fff;font:600 15px/22px system-ui,sans-serif}
+.home-record-return + #stb-current{height:calc(100% - 38px)}
 </style>
+<script>
+  // Resolve bookmarks before creating the nested application.
+  if (location.hash === '#returning') {
+    location.replace('https://user-1-production-9485a3c4.up.railway.app/index.html?from=system#returning');
+  }
+  if (['#projects', '#my-projects', '#saved', '#returning'].includes(location.hash)) {
+    document.documentElement.dataset.opening = 'true';
+  }
+</script>
+
 </head>
 <body>
-<iframe id="stb-current" title="Scan-to-Build System" src="system-build-front-door-0.5.html?v=public-conformance-20261017"></iframe>
+<iframe id="stb-current" title="Scan-to-Build System" src="system-build-front-door-0.5.html?v=public-conformance-20261017&home=1"></iframe>
 <script src="stb-canonical-journey.js?v=demo-checkout-20261011"></script>
 <script src="stb-store-client.js?v=demo-checkout-20261011"></script>
 <script src="stb-user-defined-board-runtime-bridge.js?v=demo-checkout-20261011"></script>
@@ -24,7 +36,7 @@ window.STBStartOwnAnswer = startOwnAnswer;
 <script src="stb-terms-flow.js?v=current-proof-1"></script>
 <script src="store-zero-canonical-doctrine.js?v=demo-checkout-20261011"></script>
 <script src="stb-helper.js"></script>
-<script src="stb-build-guide-spec.js?v=public-conformance-20261017"></script>
+<script src="stb-build-guide-spec.js?v=public-conformance-20261017&home=1"></script>
 <script src="stb-trail-contract.js?v=demo-checkout-20261011"></script>
 <script src="stb-additional-services.js?v=20261011"></script>
 <script>
@@ -48,7 +60,7 @@ import('./shared/tile-host-admission-contract.mjs?v=demo-checkout-20261011').the
     const trailContract = window.STBTrailContract || null;
     const tileHostContract = window.STBTileHostAdmission || null;
     if (!trailContract || !tileHostContract) return false;
-    if (doc.documentElement.dataset.s001OutcomeSplit === 'true') return true;
+    if (doc.documentElement.dataset.s001OutcomeSplit === 'true') return !document.documentElement.dataset.opening;
     doc.documentElement.dataset.s001OutcomeSplit = 'true';
 
     const style = doc.createElement('style');
@@ -4465,7 +4477,7 @@ import('./shared/tile-host-admission-contract.mjs?v=demo-checkout-20261011').the
     // Selecting an actual saved row is the same explicit project-entry boundary as selecting
     // a public tile. Without it the reopened page cannot ask Store about its recovered sheet.
     win.addEventListener('click', function(event) {
-      const saved = event.target.closest?.('#my-projects [data-owned-project-id][data-owned-project-key]');
+      const saved = event.target.closest?.('#wood-recovery [data-owned-project-id][data-owned-project-key]');
       if (!saved) return;
       selectJourneyProject(SAVED_PROJECT_TO_JOURNEY[saved.dataset.ownedProjectKey] || null);
     }, true);
@@ -4643,10 +4655,20 @@ import('./shared/tile-host-admission-contract.mjs?v=demo-checkout-20261011').the
     annotateJourneyNav();
     if (!canonicalJourneyReady()) return false;
     doc.documentElement.dataset.canonicalJourneyVersion = canonicalJourney.version;
-    if(window.location.hash === '#projects')win.show('projects');
-    // Explicit recovery routes for the unchanged original project records/tools.
-    if(window.location.hash === '#returning')win.show('returning');
-    if(window.location.hash === '#my-projects')win.show('my-projects');
+    const recovery = ['#my-projects', '#saved'].includes(location.hash) ||
+      new URLSearchParams(location.search).has('restore-saved');
+    if (recovery || location.hash === '#projects') win.show('projects');
+    if (recovery) win.openWoodRecovery();
+    if (new URLSearchParams(location.search).get('from') === 'home') {
+      const back = document.createElement('a');
+      back.textContent = '← Home as a Twin';
+      back.href = 'https://user-1-production-9485a3c4.up.railway.app/index.html?from=system#resume';
+      back.target = '_top';
+      back.rel = 'noreferrer';
+      back.className = 'home-record-return';
+      shell.before(back);
+    }
+    delete document.documentElement.dataset.opening;
     return true;
   };
 
@@ -4655,12 +4677,19 @@ import('./shared/tile-host-admission-contract.mjs?v=demo-checkout-20261011').the
     const timer = setInterval(() => {
       attempts += 1;
       try {
-        if (apply() || attempts > 200) clearInterval(timer);
+        if (apply()) return clearInterval(timer);
       } catch (error) {
-        if (attempts > 200) clearInterval(timer);
+        if (attempts > 200) console.error(error);
+      }
+      if (attempts > 200) {
+        clearInterval(timer);
+        if (document.documentElement.dataset.opening) document.body.textContent = 'Project tools could not load. Please reload.';
       }
     }, 50);
   };
+  window.addEventListener('hashchange', () => {
+    if (['#returning','#my-projects','#saved','#projects'].includes(location.hash)) location.reload();
+  });
   shell.addEventListener('load', scheduleApply);
   if (shell.contentDocument?.readyState === 'complete') scheduleApply();
 })();

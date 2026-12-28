@@ -11,7 +11,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#faf9f7}
 </style>
 </head>
 <body>
-<iframe id="stb-current" title="Scan-to-Build System" src="system-build-base-8d8a9dd.html?v=public-conformance-20261017"></iframe>
+<iframe id="stb-current" title="Scan-to-Build System" src="system-build-base-8d8a9dd.html?v=public-conformance-20261017&home=1"></iframe>
 <script>
 (() => {
   const frame = document.getElementById('stb-current');
@@ -24,10 +24,6 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#faf9f7}
     const style = doc.createElement('style');
     style.textContent = `
       .recovery-nav{align-items:center}
-      .recovery-nav .canonical-nav-spacer{flex:1}
-      .recovery-nav .canonical-user-label{display:flex;align-items:center;gap:6px;margin-left:auto;color:var(--text2);font-size:10px;font-weight:600;letter-spacing:.03em}
-      .recovery-nav .canonical-user-label select{font:inherit;font-size:10px;padding:4px 7px;border:1px solid var(--border);border-radius:5px;background:var(--surface);color:var(--text)}
-      #projects>.demo-active-account,#projects>#demo-empty-projects{display:none!important}
       .canonical-use-project{display:block;margin:3px 0 0;font-size:8.5px;line-height:1.2;font-weight:700;letter-spacing:.05em;color:var(--accent)}
       .canonical-contextbar{margin:0 0 14px;padding:10px 12px;border:1px solid var(--border-accent);border-radius:8px;background:var(--tint);font-size:11.5px;color:var(--text2)}
       .canonical-contextbar b{display:block;color:var(--text);font-size:11px;letter-spacing:.04em;margin-bottom:2px}
@@ -78,16 +74,6 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#faf9f7}
       wrap.append(section);
       return section;
     }
-
-    makePage('my-projects',
-      '<h1>MY PROJECTS</h1><p class="sub" id="canonical-my-projects-intro"></p><div id="canonical-my-projects-body"></div><div class="btns"><button type="button" data-canonical-go="projects">+ START ANOTHER PROJECT</button><button type="button" data-canonical-go="projects">HOME</button></div>',
-      '<p class="goal">Your chute</p><div class="row"><b>Account-scoped</b><span>This is the active user’s own working list, separate from the shared Home library.</span></div><div class="row"><b>Affirmative save</b><span>Looking at a library project does not put it here. Save is a separate act.</span></div>'
-    );
-
-    makePage('archive',
-      '<h1>COMPLETED PROJECTS / RECORDS</h1><p class="sub" id="canonical-archive-intro"></p><div id="canonical-archive-body"></div><div class="btns"><button type="button" data-canonical-go="my-projects">RETURN TO MY PROJECTS</button><button type="button" data-canonical-go="projects">HOME</button></div>',
-      '<p class="goal">Your records</p><div class="row"><b>Account-scoped</b><span>Changing the demo user changes whose private records are shown.</span></div><div class="row"><b>No invented history</b><span>An empty demo account stays empty until a record actually exists.</span></div>'
-    );
 
     makePage('playhouse-s001',
       '<h1>PLAYHOUSE ARCHED WINDOW</h1><p class="sub">User 1 wants a large arched window opening in a small outdoor playhouse wall panel. This uses the existing bounded S-001 sheet project — not a new machine claim.</p>' +
@@ -170,7 +156,6 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#faf9f7}
       '<p class="goal">Traceable, not inflated</p><div class="row"><b>Project meaning</b><span>Owned upstream.</span></div><div class="row"><b>Store answer</b><span>Reference supportability only.</span></div><div class="row"><b>Physical evidence</b><span>Still absent until a real guarded and commissioned test earns it.</span></div>'
     );
 
-    const allowed = ['User 1'];
     const projectCatalog = {
       'alcove-capture': { key:'alcove', title:'Critical fit · Shelf insert', rootId:'alcove-idea' },
       'window-parts': { key:'plywood', title:'Playhouse arched window', rootId:'playhouse-idea' },
@@ -178,9 +163,16 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#faf9f7}
       'picnic-chooser': { key:'picnic', title:'Outdoor build · Picnic table', rootId:'picnic-chooser' }
     };
     const savedKey = 'stb-canonical-saved-projects-v1';
-    let savedByUser = {};
-    try { savedByUser = JSON.parse(localStorage.getItem(savedKey) || '{}') || {}; } catch { savedByUser = {}; }
-    let activeUser = 'User 1';
+    const activeUser = 'User 1';
+    let savedByUser = {}, snapshot, unreadable = false;
+    try {
+      snapshot = localStorage.getItem(savedKey);
+      const stored = JSON.parse(snapshot ?? '{}');
+      if (!stored || typeof stored !== 'object' || Array.isArray(stored) ||
+          (activeUser in stored && (!Array.isArray(stored[activeUser]) ||
+            stored[activeUser].some(item => !item || !item.state || !item.id)))) throw Error('Invalid saved projects');
+      savedByUser = stored;
+    } catch { unreadable = true; }
     let preview = null;
     let ownedOpen = null;
     let restoringState = false;
@@ -188,7 +180,6 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#faf9f7}
     // carries it and the published library project restores to its own. restore(undefined) means the published state.
     const stateParts = {};
     win.STBProjectStateParts = Object.freeze({ register(name, part) { stateParts[name] = part; } });
-    const userSelect = doc.getElementById('canonical-demo-user');
 
     const plywoodTile = doc.querySelector('#projects .tile[data-go="window-parts"]');
     if (plywoodTile) {
@@ -315,48 +306,27 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#faf9f7}
 
     const publishedBaseline = captureState();
 
-    function renderMyProjects() {
-      const intro = doc.getElementById('canonical-my-projects-intro');
-      const body = doc.getElementById('canonical-my-projects-body');
-      if (!intro || !body) return;
-      intro.textContent = activeUser.toUpperCase() + ' · previous / working projects';
+    // Saved definitions stay on this origin, alongside the tools that can reopen them.
+    function renderRecovery(expand = false) {
+      const home = doc.querySelector('#projects > .split > .body');
+      let panel = doc.getElementById('wood-recovery');
       const items = savedByUser[activeUser] || [];
-      if (!items.length) {
-        body.innerHTML = '<p><b>' + activeUser.toUpperCase() + '</b> has no previous or saved private projects in this demonstration yet.</p><p class="dim">Opening a library project does not create one. Use HOME, inspect a bounded project, and save it affirmatively if you want it here.</p>';
+      if (!items.length && !expand && !unreadable) return panel?.remove();
+      if (!panel) {
+        panel = doc.createElement('details');
+        panel.id = 'wood-recovery';
+        panel.innerHTML = '<summary>Saved wood projects on this device</summary><p id="wood-status" role="status"></p><div></div>';
+        home.prepend(panel);
+      }
+      panel.open = expand || unreadable;
+      if (unreadable) {
+        panel.querySelector('p').textContent = 'Could not read your saved copies. Saving is disabled to protect them.';
         return;
       }
+      const body = panel.querySelector('div');
+      panel.querySelector('p').textContent = items.length ? 'Local copies only. Reopen a definition to check it again.' : 'No wood projects saved on this device.';
       const escape = value => String(value).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
       body.innerHTML = '<div class="canonical-saved-list">' + items.map(item => '<button class="canonical-saved-row" type="button" data-owned-project-id="' + escape(item.id) + '" data-owned-project-key="' + escape(item.key) + '"><b>' + escape(item.title) + '</b><span>' + (item.changed ? 'Saved with your changes' : 'Saved from the bounded project as shown') + ' · based on library project · saved on this device</span></button>').join('') + '</div>';
-    }
-
-    function renderArchive() {
-      const intro = doc.getElementById('canonical-archive-intro');
-      const body = doc.getElementById('canonical-archive-body');
-      if (!intro || !body) return;
-      intro.textContent = activeUser.toUpperCase() + ' · private demo archive';
-      if (activeUser === 'User 1') {
-        body.innerHTML = '<div class="reviewbox"><p style="font-weight:600;margin-bottom:6px">Alcove insert · frozen reference record</p><p class="dim">Open the retained record path for the current bounded-project demonstration.</p><button type="button" data-canonical-go="record">OPEN RECORD</button></div>';
-      } else {
-        body.innerHTML = '<p><b>' + activeUser.toUpperCase() + '</b> has no completed records in this demonstration.</p><p class="dim">Switching users does not expose User 1’s private demo record.</p>';
-      }
-    }
-
-    function keepHomeShared() {
-      const projects = doc.getElementById('projects');
-      if (!projects) return;
-      const split = projects.querySelector(':scope > .split');
-      if (split) split.hidden = false;
-      const empty = doc.getElementById('demo-empty-projects');
-      if (empty) empty.hidden = true;
-    }
-
-    function renderAccount(name) {
-      if (!allowed.includes(name)) name = 'User 1';
-      activeUser = name;
-      if (userSelect) userSelect.value = name;
-      keepHomeShared();
-      renderMyProjects();
-      renderArchive();
     }
 
     function removeContextBars() {
@@ -393,7 +363,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#faf9f7}
         const bar = doc.createElement('div');
         bar.className = 'canonical-contextbar';
         if (preview.editing) {
-          bar.innerHTML = '<b>WORKING COPY · ' + activeUser.toUpperCase() + '</b><span>You may change the available controls. The published library project is still unchanged. Nothing is added to MY PROJECTS until you save.</span><div class="btns"><button type="button" data-canonical-preview-action="save-changes">SAVE MY CHANGES</button></div>';
+          bar.innerHTML = '<b>WORKING COPY · ' + activeUser.toUpperCase() + '</b><span>You may change the available controls. The published library project is still unchanged. Save to keep a copy in Saved wood projects on this device.</span><div class="btns"><button type="button" data-canonical-preview-action="save-changes">SAVE MY CHANGES</button></div>';
         } else {
           bar.innerHTML = '<b>LIBRARY PROJECT · READ ONLY</b><span>Look through this project without taking ownership of it. Back or Home leaves without saving.</span><div class="btns"><button type="button" data-canonical-preview-action="save">SAVE THIS PROJECT</button><button type="button" data-canonical-preview-action="edit">MAKE CHANGES</button></div>';
         }
@@ -445,7 +415,12 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#faf9f7}
       // Only announce success after storage accepts the full copy. A failed write stays on the current page.
       const existing = savedByUser[activeUser] || [];
       const candidate = { ...savedByUser, [activeUser]:[...existing,item] };
-      try { localStorage.setItem(savedKey,JSON.stringify(candidate)); }
+      try {
+        if (unreadable || localStorage.getItem(savedKey) !== snapshot) throw Error('Saved copies unavailable or changed. Reload before saving.');
+        const json = JSON.stringify(candidate);
+        localStorage.setItem(savedKey,json);
+        snapshot = json;
+      }
       catch (error) {
         const bar = doc.querySelector('.canonical-contextbar');
         if (bar) {
@@ -458,9 +433,9 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#faf9f7}
       savedByUser = candidate;
       preview = null;
       restoreState(publishedBaseline);
-      renderMyProjects();
-      canonicalShow('my-projects', false);
-      const intro = doc.getElementById('canonical-my-projects-intro');
+      canonicalShow('projects', false);
+      renderRecovery(true);
+      const intro = doc.getElementById('wood-status');
       if (intro) intro.textContent = 'SAVED ON THIS DEVICE · '+item.title+' · select the saved copy below to reopen it. Local browser storage only; no account or cloud backup.';
     }
 
@@ -487,20 +462,19 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#faf9f7}
       door:guideDoor, enabled, used, setEnabled, account:activeUser, saved:!!ownedOpen,
       key:ownedOpen?.key || preview?.project.key || null
     });
-    const entryPages = ['landing','new-user','returning','professional'];
+    const entryPages = ['landing','new-user','professional'];
     let currentId = doc.querySelector('.page.on')?.id || 'landing';
-    let requestedView = currentId;
+    win.openWoodRecovery = () => renderRecovery(true);
     const navStack = [];
 
     function canonicalShow(requestedId, push = true) {
       if (restoringState) push = false;
-      if (!restoringState && preview && ['projects','my-projects','landing','archive'].includes(requestedId)) discardPreview(true);
-      if (!restoringState && ownedOpen && ['projects','my-projects','landing','archive'].includes(requestedId)) {
+      if (!restoringState && preview && ['projects','landing'].includes(requestedId)) discardPreview(true);
+      if (!restoringState && ownedOpen && ['projects','landing'].includes(requestedId)) {
         ownedOpen = null;
         restoreState(publishedBaseline);
       }
 
-      requestedView = requestedId;
       let id = requestedId;
       const next = doc.getElementById(id);
       if (!next) return;
@@ -508,10 +482,9 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#faf9f7}
       doc.querySelectorAll('.page').forEach(page => page.classList.remove('on'));
       next.classList.add('on');
       currentId = id;
-      if (preview && id !== 'projects' && id !== 'my-projects') preview.visited.add(id);
-      if (id === 'projects') keepHomeShared();
+      if (preview && id !== 'projects') preview.visited.add(id);
+      if (id === 'projects') renderRecovery();
       if (recovery) recovery.hidden = entryPages.includes(id);
-      if (id === 'my-projects') renderMyProjects();
       try { win.scrollTo({top:0,behavior:'instant'}); } catch { win.scrollTo(0,0); }
       if (id.startsWith('alcove') && typeof win.syncAlcove === 'function') win.syncAlcove();
       if (id.startsWith('picnic') && typeof win.syncPicnic === 'function') win.syncPicnic();
@@ -519,24 +492,10 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#faf9f7}
       if (typeof win.syncTransaction === 'function') win.syncTransaction();
       renderContextBar(next);
       try { win.history.replaceState(null, '', '#' + id); } catch {}
-      const currentTarget = requestedId === 'my-projects' ? 'my-projects' : id;
       doc.querySelectorAll('.recovery-nav button').forEach(button => {
         const target = button.getAttribute('data-go') || button.getAttribute('data-canonical-go');
-        if (target === currentTarget) button.setAttribute('aria-current','step');
+        if (target === id) button.setAttribute('aria-current','step');
         else button.removeAttribute('aria-current');
-      });
-    }
-
-    if (userSelect) {
-      userSelect.addEventListener('change', () => {
-        if (preview) discardPreview(true);
-        if (ownedOpen) {
-          ownedOpen = null;
-          restoreState(publishedBaseline);
-        }
-        renderAccount(userSelect.value);
-        if (requestedView === 'my-projects') canonicalShow('my-projects', false);
-        else if (currentId === 'projects') canonicalShow('projects', false);
       });
     }
 
@@ -553,13 +512,6 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#faf9f7}
     win.back = canonicalBack;
 
     doc.addEventListener('click', event => {
-      // One public front door; the owner-held record remains on its own origin.
-      if (event.target.closest('#landing [data-go="returning"], #returning [data-canonical-go="my-projects"]')) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        win.top.location.assign('https://user-1-production-9485a3c4.up.railway.app/index.html?from=system#returning');
-        return;
-      }
       const action = event.target.closest('[data-canonical-preview-action]');
       if (action) {
         event.preventDefault();
@@ -617,10 +569,10 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#faf9f7}
       canonicalShow(target.dataset.canonicalGo || target.dataset.helperGo);
     }, true);
 
-    keepHomeShared();
+
     if (recovery) recovery.hidden = entryPages.includes(currentId);
   });
 })();
 </script>
 </body>
-</html><!-- Continuity: Returning User routes to owner-held home matrix on User-1; wood return uses this front door -->
+</html>

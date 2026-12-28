@@ -4,7 +4,6 @@ window.installSTBHelper = function installSTBHelper(doc, readContext) {
   const money = value => '$' + value.toFixed(2);
   const introductions = {
     'new-user':'Choose the closest project. Check the space it must fit and enter your own measurements in Intent.',
-    returning:'Open My Projects for copies saved on this device. A previous price needs a fresh Store answer.',
     professional:'Check part dimensions, quantities, material, features and hardware against the project requirements before confirmation.'
   };
   function guidance({stage,door,saved}) {
@@ -46,7 +45,7 @@ window.installSTBHelper = function installSTBHelper(doc, readContext) {
     }
     if (/save|resume|repeat|record|copy/i.test(question))
       return saved ? 'You opened a saved copy on this device. Check the current values before requesting a new price.' :
-        'Use My Projects to reopen a saved copy on this device. Opening a library project alone does not save it.';
+        'Use Saved wood projects on the project tools page to reopen a saved copy on this device. Opening a library project alone does not save it.';
     if (/wood|species|material|measure|dimension|length|control|adjust|size/i.test(question)) {
       const wood = /wood|species|material/i.test(question);
       const fields = controls.filter(x => !wood || /wood|material|species|grade|stock/i.test(x));
@@ -107,7 +106,7 @@ window.installSTBHelper = function installSTBHelper(doc, readContext) {
   function place() {
     const page = doc.querySelector('.page.on');
     const mode = doc.defaultView.STBGuideScope();
-    if (!mode.door || !page || ['landing','new-user','professional','returning','projects'].includes(page.id)) return remove();
+    if (!mode.door || !page || ['landing','new-user','professional','projects'].includes(page.id)) return remove();
     const frame = page.querySelector('#window-seat-frame,#outdoor-bench-leg-frame');
     const rail = frame ? frame.contentDocument?.querySelector('.step.on aside[data-guide-id], .view:not([hidden]) aside[data-guide-id]') :
       page.querySelector(':scope > aside.rail');
