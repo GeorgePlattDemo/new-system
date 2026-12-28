@@ -1153,9 +1153,8 @@ try {
       await Promise.all(responseReads);
       // The former System saved-project list remains recoverable on its own origin.
       // The public Returning User door now opens the external owner-held matrix (tested separately).
-      await page.reload();
-      await content.locator('#landing').waitFor({state:'visible',timeout:30000});
-      await page.goto(new URL('/live/system-build-current.html#my-projects',base).href);
+      // One fresh document load tests persistence without loading the entire runtime twice.
+      await page.goto(new URL('/live/system-build-current.html?restore-saved=1#my-projects',base).href);
       await content.locator('#my-projects').waitFor({state:'visible'});
       savedRow=content.locator('#my-projects [data-owned-project-id]');
       assert.equal(await savedRow.count(),1,'A new browser page load must retain the same saved copy');
