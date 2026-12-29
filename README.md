@@ -82,17 +82,19 @@ The application evaluates mathematical relationships using declared reference in
 
 ## Ecosystem map
 
+G0 establishes the deterministic reference. G1 extends it to the owner and independent yard. G2 examines the network and the yard's business case. These are evidence increments, not physical-readiness levels.
+
 | Repository | Responsibility |
 | --- | --- |
-| [Program](https://github.com/GeorgePlattDemo/3d-solutions-program) | Research, shared definitions and the economic case. |
-| G0 · [System](https://github.com/GeorgePlattDemo/new-system) | Customer definition and decisions. |
-| G0 · [Store Zero](https://github.com/GeorgePlattDemo/store-zero) | Reference material, manufacturing and price evaluation. |
-| G1 / G2 · [User-1](https://github.com/GeorgePlattDemo/user-1) | The persistent owner-controlled record and selected disclosure. |
-| G1 · [Store One](https://github.com/GeorgePlattDemo/store-one) | Independent supplier answers under local rules. |
-| G2 · [Store Two](https://github.com/GeorgePlattDemo/Store-2) | Professional yard fulfillment and the business case. |
+| [Program](https://github.com/GeorgePlattDemo/3d-solutions-program) | Establish the research questions, shared definitions and contracts. |
+| G0 · [System](https://github.com/GeorgePlattDemo/new-system) | Turn customer choices into a confirmed definition. |
+| G0 · [Store Zero](https://github.com/GeorgePlattDemo/store-zero) | Evaluate stock and operations, return a price and virtually replay the work. |
+| G1 / G2 · [User-1](https://github.com/GeorgePlattDemo/user-1) | Keep the home record and disclose only the selected work. |
+| G1 · [Store One](https://github.com/GeorgePlattDemo/store-one) | Answer independently under the yard's own terms. |
+| G2 · [Store Two](https://github.com/GeorgePlattDemo/Store-2) | Compare professional yard offers and examine the fulfillment business case. |
 
 Try the [two-brace specimen](https://system-candidate-production.up.railway.app/) and follow the changed definition through to the Store answer.
 
 NO BLOOD ON WOOD.
 
-<sub>Maintainers and agents: [AGENTS.md](AGENTS.md). System's [predecessor definitions](docs/DEFINITIONS.md) remain historical. Historical [START-HERE.md](https://github.com/GeorgePlattDemo/scan-to-build-system/blob/07ba288c197289f269ff01a081f4b3e6b836d4f6/START-HERE.md), [STB-CURRENT-BASELINE.md](https://github.com/GeorgePlattDemo/scan-to-build-system/blob/07ba288c197289f269ff01a081f4b3e6b836d4f6/STB-CURRENT-BASELINE.md) and [branch/PR genealogy](https://github.com/GeorgePlattDemo/scan-to-build-system/blob/07ba288c197289f269ff01a081f4b3e6b836d4f6/docs/project/BRANCH-PR-GENEALOGY.md) remain available at their original revision.</sub>
+<sub>Maintainers and agents: [AGENTS.md](AGENTS.md). System's [predecessor definitions](docs/DEFINITIONS.md) remain historical. The historical START-HERE.md, STB-CURRENT-BASELINE.md and branch/PR genealogy are preserved in the now-private predecessor repository and are not publicly accessible.</sub>
