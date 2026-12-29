@@ -24,7 +24,7 @@ G0 · System and [Store Zero](https://github.com/GeorgePlattDemo/store-zero) for
 | Outdoor build | Explore a project prepared from a published picnic-table plan. |
 | Playhouse arched window | Explore supported sheet-material operations and their limits. |
 
-Different projects, one common method. The [component tool](https://system-candidate-production.up.railway.app/live/component-tool.html?v=public-conformance-20261017) also allows individual parts to be defined.
+Different projects, one common method. The [registered component tool](https://system-candidate-production.up.railway.app/live/component-tool.html?v=public-conformance-20261017) also allows individual parts to be defined.
 
 ## One trail
 
