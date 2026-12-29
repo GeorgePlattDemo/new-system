@@ -1642,6 +1642,7 @@ window.STBOutdoorPicnic=Object.freeze({version:'0.4',rule:RULE,plans:Object.keys
   /* Asks about a revision through the same admission as the page; a blocked one never reaches the Store. */
   inquire:rv=>askExact(rv).then(a=>clone(a)),
   hostMessage:()=>C?hostMessage():null,
+  homeRecordAnswer:()=>!S.asking&&!S.error&&answerCurrent()?clone(S.answer):null,
   guideResult:()=>{
     if(S.asking || S.error || !answerCurrent()) return null;
     const v = view();
